@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="경주에서 출발하는 행사 조명 · 음향 · 공연팀. 학교 축제, 체육대회, 지역 행사의 조명과 음향, 공연과 섭외까지 한 팀이 맡습니다.">
+<meta property="og:title" content="주파수 | 행사 조명 · 음향 · 공연">
+<meta property="og:description" content="우리의 가장 빛나는 순간에 주파수를 맞추다.">
+<meta property="og:image" content="https://jupasu.netlify.app/og.jpg">
+<meta property="og:url" content="https://jupasu.netlify.app/">
+<meta property="og:type" content="website">
+<title>주파수 | 행사 조명 · 음향 · 공연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE 학교·기관 담당자가 믿고 맡길 행사 조명·음향 업체
+   IDEA 현장 기록지: 실제 무대 사진이 먼저 말하고, 글과 가격은 정돈된 표처럼
+   PICTURE 첫 화면 오른쪽 실제 행사 사진 네 장 모자이크(큰 한 장 + 작은 세 장)
+   COLOUR 흰 바탕, 먹 #111418, 주파수 남색 #1b3a66, 다홍 #d9432b 하나만 포인트, 연회색 면 #f2f4f7
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 노트띠·헤더 / 글 왼쪽 + 사진 모자이크 오른쪽 / 숫자 줄 / 이후 섹션은 흰색·회색 번갈아, 모서리 없음 */
+:root{color-scheme:light;--bg:#fff;--ink:#111418;--mut:#5a6270;--ln:#dfe3e9;--nv:#1b3a66;--rd:#d9432b;--gr:#f2f4f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding-block:clamp(56px,8vw,104px)}
+.gray{background:var(--gr)}
+.hd2{display:flex;justify-content:space-between;align-items:end;gap:12px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.hd2 h2{font-size:clamp(28px,3.4vw,42px)}
+.hd2 p{color:var(--mut);max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;background:var(--nv);color:#fff;text-decoration:none;font-weight:700;border:1px solid var(--nv);font:inherit;font-weight:700;cursor:pointer}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.red{background:var(--rd);border-color:var(--rd)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--rd);outline-offset:2px}
+/* top */
+.bar{background:var(--nv);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.bar a{color:#fff;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo img{width:40px}
+nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--rd)}
+header .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,6vw,72px) 32px}
+.hero h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--nv)}
+.hero .sub{color:var(--mut);font-size:clamp(16px,1.4vw,18px);margin:20px 0 28px;max-width:28em}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.kinds span{border:1px solid var(--ln);padding:3px 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:6px;aspect-ratio:4/3}
+.mos figure{margin:0;position:relative;overflow:hidden;background:var(--gr)}
+.mos figure:first-child{grid-row:1/4}
+.mos img{width:100%;height:100%;object-fit:cover}
+.mos figcaption{position:absolute;left:0;bottom:0;background:rgba(17,20,24,.78);color:#fff;font-size:12px;padding:3px 8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:clamp(40px,6vw,72px)}
+.facts div{border-top:2px solid var(--ink);padding:18px 16px 0 0}
+.facts b{display:block;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em}
+.facts span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.facts div{margin-bottom:18px}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
+.sv{background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column}
+.sv .ph{aspect-ratio:16/9;overflow:hidden}
+.sv .ph img{width:100%;height:100%;object-fit:cover}
+.sv .tx{padding:24px 24px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.sv h3{font-size:28px;display:flex;align-items:center;gap:10px}
+.sv h3 small{font-size:12px;background:var(--rd);color:#fff;padding:2px 8px;letter-spacing:0}
+.sv p{color:var(--mut)}
+.spec{margin:0;border-top:1px solid var(--ln)}
+.spec div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.spec dt{color:var(--mut)}
+.spec dd{margin:0;font-weight:600}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.price span{color:var(--mut);font-size:13px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:clamp(20px,3vw,32px)}
+.mini>div{background:#fff;border:1px solid var(--ln);display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px;align-items:center}
+.mini img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mini h3{font-size:20px}
+.mini p{color:var(--mut);font-size:14px;margin:4px 0 6px}
+.mini b{font-size:18px}
+.gear{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-top:clamp(28px,4vw,44px);scrollbar-width:thin}
+.gear figure{margin:0;flex:0 0 132px;background:#fff;border:1px solid var(--ln)}
+.gear img{aspect-ratio:4/3;object-fit:contain;width:100%;background:#fff}
+.gear figcaption{font-size:12px;font-weight:600;padding:6px 8px;border-top:1px solid var(--ln)}
+.glab{margin-top:clamp(28px,4vw,44px);font-weight:700}
+.glab span{color:var(--mut);font-weight:400;font-size:14px;margin-left:6px}
+.glab+.gear{margin-top:10px}
+@media(max-width:760px){.svc,.mini{grid-template-columns:minmax(0,1fr)}}
+/* estimate */
+.est{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+.picks{display:grid;gap:8px}
+.pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;align-items:center;background:#fff;border:1px solid var(--ln);padding:16px 18px;cursor:pointer}
+.pk input{width:22px;height:22px;accent-color:var(--nv);margin:0;grid-row:span 2}
+.pk b{font-size:18px}
+.pk i{font-style:normal;font-weight:700;white-space:nowrap;grid-row:span 2}
+.pk span{color:var(--mut);font-size:14px}
+.pk:has(input:checked){border-color:var(--nv);box-shadow:inset 4px 0 0 var(--nv)}
+.card{background:#fff;border:1px solid var(--ink);padding:24px;position:sticky;top:92px}
+.card dl{margin:0 0 14px}
+.card dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.card dd{margin:0;font-weight:600;white-space:nowrap}
+.card .dc{color:var(--rd)}
+.card .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 4px}
+.card .tot b{font-size:clamp(30px,3vw,38px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.card .nt{font-size:13px;color:var(--mut);margin-bottom:18px}
+.card .btn{width:100%}
+.empty{color:var(--mut);font-size:15px;padding:10px 0 16px}
+.rules{font-size:14px;color:var(--mut);margin-top:14px;display:grid;gap:4px}
+@media(max-width:860px){.est{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cs{border:0;padding:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cs .ph{aspect-ratio:4/3;overflow:hidden;background:var(--gr)}
+.cs img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cs:hover img{transform:scale(1.04)}
+.cs b{display:block;font-size:15px;margin-top:8px;line-height:1.35}
+.cs span{font-size:13px;color:var(--mut)}
+.more{display:flex;justify-content:center;margin-top:28px}
+@media(max-width:900px){.cases{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+dialog{border:0;padding:0;max-width:min(1000px,94vw);background:#000}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{max-height:78vh;width:100%;object-fit:contain}
+dialog .cap{background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog .cap span{color:var(--mut);font-size:14px}
+dialog .nv{display:flex;gap:6px}
+dialog .nv button{width:44px;height:44px;border:1px solid var(--ln);background:#fff;font-size:20px;cursor:pointer}
+/* show */
+.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,32px)}
+.show>div{border-top:2px solid var(--ink);padding-top:20px}
+.show h3{font-size:24px;margin-bottom:8px}
+.show p{color:var(--mut)}
+.show ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.show li{background:var(--gr);padding:4px 12px;font-size:14px;font-weight:600}
+@media(max-width:700px){.show{grid-template-columns:minmax(0,1fr)}}
+/* process + faq */
+.pf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+.steps li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.steps li::before{content:counter(n);grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;background:var(--nv);color:#fff;font-weight:800}
+.steps b{font-size:17px}
+.steps span{color:var(--mut);font-size:15px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq details:first-of-type{border-top:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 36px 16px 0;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;font-weight:400;color:var(--rd)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--mut);padding-bottom:16px}
+.pf h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:18px}
+@media(max-width:860px){.pf{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+.info{display:grid;gap:18px;align-content:start}
+.info div{border-top:1px solid var(--ln);padding-top:12px}
+.info small{display:block;color:var(--mut);font-size:13px}
+.info a,.info b{font-size:20px;font-weight:800;text-decoration:none}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #c9ced6;background:#fff;color:var(--ink);border-radius:0;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;flex-wrap:wrap;gap:8px;font-weight:500}
+.chk label{display:flex;align-items:center;gap:6px;border:1px solid #c9ced6;padding:8px 12px;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--nv)}
+.send{display:flex;gap:8px;flex-wrap:wrap}
+.msg{font-size:14px;color:var(--nv);font-weight:700;min-height:1.4em}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+/* cta + footer */
+.cta{background:var(--nv);color:#fff;padding-block:clamp(40px,6vw,64px)}
+.cta .w{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.cta h2{font-size:clamp(26px,3.2vw,38px)}
+.cta .btn{background:#fff;color:var(--nv);border-color:#fff}
+.cta .btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+footer{background:#0d1626;color:#b8c2d1;font-size:14px;padding-block:36px 44px}
+footer .w{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+footer b{color:#fff;font-size:20px}
+footer dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+footer dt{color:#7f8ba0}
+footer dd{margin:0;color:#fff}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet">
+<style>
+/* VOICE 밤 공연 티켓, LED 무대처럼 차갑고 세련되게
+   IDEA 콘서트 입장권과 공연장 무대 조명이 켜진 밤
+   PICTURE 보라·분홍 조명이 덮인 실제 무대 사진 네 장, 티켓 모양 카드
+   COLOUR 바탕 #07090d, 글자 #eef4fa, 분홍 #2f7bff, 하늘 #3ef2c8, 면 #0f151e
+   TYPE Do Hyeon 제목 + Pretendard 본문
+   LAYOUT 같은 틀, 섹션 경계는 점선 절취선, 카드는 양옆이 파인 티켓 */
+:root{color-scheme:dark;--bg:#07090d;--ink:#eef4fa;--mut:#9fb0c2;--ln:#1f2a38;--nv:#2f7bff;--rd:#2f7bff;--gr:#0c1118}
+body{background:radial-gradient(1200px 600px at 80% 0%,#0d2a4a 0%,transparent 60%),var(--bg)}
+h1,h2,h3,.facts b,.price b,.card .tot b,.logo{font-family:"Do Hyeon",sans-serif;font-weight:400;letter-spacing:0}
+.bar{background:linear-gradient(90deg,#2f7bff,#18d6b5);color:#fff}
+header{background:rgba(7,9,13,.88);border-bottom:1px solid var(--ln)}
+nav a:hover{color:#3ef2c8}
+.btn{background:var(--rd);border-color:var(--rd);border-radius:999px;color:#fff;box-shadow:0 0 0 0 transparent}
+.btn.line{background:transparent;color:var(--ink);border-color:#3ef2c8}
+.hero h1{font-size:clamp(40px,5.4vw,74px);line-height:1.02}
+.hero h1 em{color:#3ef2c8}
+.kinds span{border:1px solid #3ef2c8;color:#3ef2c8;border-radius:999px}
+.mos{gap:8px}
+.mos figure{border-radius:14px;position:relative}
+
+.mos figcaption{background:var(--rd);z-index:1}
+.facts div{border-top:1px dashed #3ef2c8}
+.facts b{color:#fff}
+.facts{row-gap:0;align-items:start}
+.facts div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:8px;align-content:start}
+.facts b{font-size:clamp(22px,2.3vw,30px);line-height:1.2;align-self:end}
+.facts span{font-size:14px;line-height:1.5}
+@media(min-width:861px){.facts b{white-space:nowrap}}
+.sec{border-top:2px dashed var(--ln)}
+.gray{background:rgba(255,255,255,.03)}
+.hd2 h2{font-size:clamp(36px,4.6vw,58px)}
+.sv,.mini>div,.gear figure,.pk,.card,.show>div,.info div{background:#0f151e;color:var(--ink);border:1px solid var(--ln);border-radius:16px;
+ -webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.sv .ph{border-bottom:2px dashed var(--ln)}
+.sv h3 small{background:#3ef2c8;color:#07090d;border-radius:999px}
+.spec,.spec div{border-color:var(--ln)}
+.gear img,.mini img{background:#fff;border-radius:8px}
+.gear figcaption{border-color:var(--ln)}
+.pk:has(input:checked){border-color:var(--rd);box-shadow:inset 0 0 0 1px var(--rd)}
+.pk input{accent-color:var(--rd)}
+.card{border:1px solid var(--rd)}
+.card dl div{border-color:var(--ln)}
+.card .dc{color:#3ef2c8}
+.cs .ph{border-radius:14px}
+.show>div{padding:24px 28px;border-top:1px solid var(--ln)}
+.show li{background:transparent;border:1px solid #3ef2c8;color:#3ef2c8;border-radius:999px}
+.steps li{border-color:var(--ln)}
+.steps li::before{background:var(--rd);border-radius:50%}
+.faq details{border-color:var(--ln)!important}
+.faq summary::after{color:#3ef2c8}
+.info div{padding:14px 18px}
+input,select,textarea,.chk label{background:#0f151e;color:var(--ink);border:1px solid var(--ln);border-radius:12px}
+.cta{background:linear-gradient(90deg,#2f7bff,#18d6b5)}
+.cta .btn{background:#fff;color:#07090d;border-color:#fff}
+.cta .btn.line{background:transparent;color:#fff}
+footer{background:#05070a;color:var(--mut)}
+dialog .cap{background:#0f151e;color:var(--ink)}
+dialog .nv button{background:#0f151e;color:var(--ink);border-color:var(--ln)}
+.gear figure{-webkit-mask:none;mask:none}
+</style>
+<link rel="icon" href="logo-mark.png">
+<style>
+.admb{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.admb2{bottom:76px;background:#0f151e;border-color:#2f7bff}
+.admb[hidden],#tEdBar[hidden],#swBar[hidden]{display:none}
+.admb3{bottom:136px;background:#0f151e;border-color:#3ef2c8}
+#moreBtn[hidden]{display:none}
+#lb{position:fixed}
+.lbbar{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.1);z-index:3}
+.lbbar[hidden],#lbPlay[hidden]{display:none}
+.lbbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7bff,#3ef2c8)}
+@keyframes lbbar{from{width:0}to{width:100%}}
+#lbImg{transition:opacity .35s}
+.mos figure{cursor:zoom-in}
+.mos figure img{transition:transform .4s}
+.mos figure:hover img{transform:scale(1.04)}
+.mos figure:focus-visible{outline:3px solid #3ef2c8;outline-offset:3px}
+.wall{position:relative;border-radius:20px;border:1px solid rgba(62,242,200,.35);background:#0b1018;padding:28px 0 30px;overflow:hidden}
+.whead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 30px;margin-bottom:22px}
+.whead h3{margin:0;font-size:24px;color:#3ef2c8}
+.mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq+.mq{margin-top:10px}
+.mq-t{display:flex;width:max-content;animation:mq 70s linear infinite}
+.mq.rev .mq-t{animation-direction:reverse;animation-duration:60s}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-l{list-style:none;margin:0;padding:0 5px;display:flex;gap:10px}
+.mq-l li{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:10px 18px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1)}
+.mq-l li span{font-family:"Do Hyeon",sans-serif;font-size:clamp(16px,1.6vw,20px);color:#fff;letter-spacing:.01em}
+.mq-l li small{font-size:11px;font-weight:800;color:#3ef2c8;padding:2px 7px;border-radius:6px;background:rgba(62,242,200,.1);border:1px solid rgba(62,242,200,.3);align-self:center}
+.mq.rev .mq-l li span{color:#c7d2de}
+.mq.rev .mq-l li small{color:#8fb4ff;background:rgba(47,123,255,.1);border-color:rgba(47,123,255,.35)}
+@keyframes mq{to{transform:translateX(-50%)}}
+body.editing .mq-t{animation:none;width:auto}
+body.editing .mq-l.clone{display:none}
+body.editing .mq-l{flex-wrap:wrap;padding:0 30px}
+body.editing .mq{-webkit-mask-image:none;mask-image:none}
+@media(prefers-reduced-motion:reduce){.mq-t{animation:none;width:auto}.mq-l.clone{display:none}.mq-l{flex-wrap:wrap;padding:0 30px}.mq{-webkit-mask-image:none;mask-image:none}}
+@media(max-width:860px){.whead{padding:0 20px}.mq-l li{padding:9px 14px}}
+.hist{margin-top:64px}
+.hban{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:30px 34px;border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,rgba(47,123,255,.22),transparent 55%),radial-gradient(120% 160% at 100% 100%,rgba(62,242,200,.16),transparent 55%),#0b1018;border:1px solid rgba(62,242,200,.35);margin-bottom:16px}
+.hb-l small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;color:#8a97a8;margin-bottom:6px}
+.hb-y{display:flex;align-items:center;gap:14px}
+.hb-y b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;color:#fff}
+.hb-y b.now{color:#3ef2c8;text-shadow:0 0 24px rgba(62,242,200,.45)}
+.hb-y svg{width:clamp(90px,16vw,220px);height:40px;filter:drop-shadow(0 0 6px rgba(62,242,200,.5))}
+.hb-r{text-align:right}
+.hb-r b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:clamp(44px,5.4vw,72px);line-height:1;background:linear-gradient(90deg,#2f7bff,#3ef2c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-r span{font-size:14px;color:#c7d2de;font-weight:600}
+.hcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.hcols.one{grid-template-columns:minmax(0,1fr)}
+.hcol{background:#0f151e;border:1px solid var(--ln);border-radius:20px;padding:26px 26px 22px}
+.hcol.main{border-color:rgba(62,242,200,.4)}
+.hhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.hcol h3{margin:0;font-size:24px}
+.hcol.main h3{color:#3ef2c8}
+.hsub{font-size:12px;font-weight:700;letter-spacing:.06em;color:#8a97a8}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:linear-gradient(#3ef2c8,rgba(47,123,255,.2))}
+.ty{position:relative;padding-bottom:26px}
+.ty:last-child{padding-bottom:0}
+.ty::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:#07090d;border:2px solid #3ef2c8;box-shadow:0 0 10px rgba(62,242,200,.6)}
+.tyear b{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:22px;color:#fff;line-height:1}
+.chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(62,242,200,.07);border:1px solid rgba(62,242,200,.28);font-size:14px;font-weight:700;color:#eef4fa}
+.chips li small{font-size:11px;font-weight:700;color:#3ef2c8;opacity:.85}
+.chips.muted{margin-top:0}
+.chips.muted li{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#c7d2de;font-weight:600}
+.chips.muted li small{color:#8a97a8}
+.hnote{margin:16px 0 0;font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:860px){.hcols{grid-template-columns:minmax(0,1fr)}.hban{padding:24px 22px}.hb-r{text-align:left}.chips li{font-size:13px;padding:6px 11px}}
+.cs b.pl{margin-top:10px}
+.cs .jobs{display:block;margin-top:5px;font-size:13px;font-weight:700;color:#3ef2c8;line-height:1.4}
+.cs .jobs:empty{display:none}
+body.editing .cs .jobs:empty{display:block;min-height:1.4em}
+.cs .ph{position:relative}
+.rb{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:999px;background:rgba(7,9,13,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(62,242,200,.5);color:#3ef2c8;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.02em;pointer-events:none}
+.rb::before{content:"";width:6px;height:6px;border-radius:50%;background:#3ef2c8;box-shadow:0 0 8px #3ef2c8}
+.realtag{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:6px 14px 6px 11px;border-radius:999px;background:rgba(62,242,200,.1);border:1px solid rgba(62,242,200,.55);color:#3ef2c8;font-size:13px;font-weight:800;letter-spacing:.06em}
+.realtag i{width:8px;height:8px;border-radius:50%;background:#3ef2c8;box-shadow:0 0 10px #3ef2c8;animation:rpulse 1.8s ease-in-out infinite}
+.realtag em{font-style:normal;color:#fff;font-size:15px}
+@keyframes rpulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.realtag i{animation:none}}
+.cases{row-gap:14px}
+@media(max-width:600px){.rb{left:7px;top:7px;font-size:10.5px;padding:3px 8px 3px 6px;gap:4px}.rb::before{width:5px;height:5px}}
+.zone{border:0;padding:0;margin:22px 0 0;min-width:0}
+.zone legend{font-weight:800;font-size:15px;margin-bottom:10px;padding:0}
+.zg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.zo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;background:#0f151e;border:1px solid var(--ln);border-radius:14px;padding:12px 14px;cursor:pointer}
+.zo input{grid-row:span 3;width:18px;height:18px;margin:0;accent-color:#3ef2c8}
+.zo b{font-size:15px}.zo i{font-style:normal;font-weight:800;font-size:13px;color:#ffb547}.zo span{font-size:12px;color:var(--mut)}
+.zo:first-child i{color:#3ef2c8}
+.zo:has(input:checked){border-color:#3ef2c8;box-shadow:inset 0 0 0 1px #3ef2c8}
+@media(max-width:600px){.zg{grid-template-columns:minmax(0,1fr)}}
+.ahint{display:block;min-height:1.4em;margin-top:6px;font-size:13px;font-weight:600;color:#8a97a8}
+.ahint.ok{color:#3ef2c8}
+.free.paid{color:#ffb547;background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.6)}
+.free.paid::before{background:#ffb547;box-shadow:0 0 8px #ffb547}
+#rArea,#rBadge,#rCity{transition:color .25s,background .25s,border-color .25s}
+.free{display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-left:10px;vertical-align:4px;padding:4px 11px 4px 9px;border-radius:999px;background:rgba(62,242,200,.12);border:1px solid rgba(62,242,200,.55);color:#3ef2c8;font-size:13px;font-weight:800;letter-spacing:.02em}
+.free::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ef2c8;box-shadow:0 0 8px #3ef2c8}
+.fcity{display:block;margin-top:6px;color:#eef4fa!important;font-weight:600}
+.csw{position:relative;min-width:0}.csw>.cs{width:100%}
+#gear figure{position:relative}
+.xdel{display:none;position:absolute;top:8px;right:8px;z-index:5;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ff4d5e;color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+body.swapping .xdel{display:block}
+.xdel.sure{width:auto;padding:0 14px;border-radius:20px;font-size:14px}
+body.swapping img[data-pk]{outline:3px dashed #3ef2c8;outline-offset:-3px;cursor:pointer}
+body.swapping img[data-pk]:hover{filter:brightness(1.15);outline-style:solid}
+body.swapping img.busy{opacity:.4}
+body.swapping .admb,body.editing .admb{display:none}
+#swBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;background:#0f151e;color:#eef4fa;border:1px solid #3ef2c8;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:94vw}
+#swBar p{margin:0;font-size:14px;max-width:34em}
+body.editing [data-tk]{outline:2px dashed rgba(62,242,200,.8);outline-offset:2px;cursor:text}
+body.editing [data-tk]:focus{outline:2px solid #3ef2c8;background:rgba(62,242,200,.1)}
+body.editing [data-tk].chg{outline-color:#ff6b5a}
+#tEdBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;background:#0f151e;color:#eef4fa;border:1px solid #2f7bff;border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 28px rgba(0,0,0,.5);max-width:94vw}
+#tEdBar p{margin:0;font-size:14px;max-width:34em}
+#tEdBar .sp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#8a97a8;width:100%}
+#tEdBar .sp button{width:40px;height:40px;border:1px solid #2a3850;background:#07090d;color:#eef4fa;font-size:20px;cursor:pointer;border-radius:8px}
+#tEdBar .sp b{min-width:3.2em;text-align:center;color:#3ef2c8;font-weight:700}
+#tEdBar .sp span{margin-left:8px}
+#adm{max-width:min(640px,94vw);width:100%;background:#0f151e;color:#eef4fa;border:1px solid #24324a;padding:0}
+#adm::backdrop{background:rgba(0,0,0,.7)}
+#adm .in{padding:24px;display:grid;gap:14px}
+#adm [hidden]{display:none!important}
+#adm label{display:grid;gap:6px;font-weight:700;font-size:14px}
+#adm input,#adm select{background:#07090d;color:#eef4fa;border:1px solid #2a3850;min-height:44px;padding:0 12px;font:inherit}
+#adm input[type=file]{padding:10px 12px}
+#adm .msg{margin:0;font-weight:700;min-height:1.5em;color:#3ef2c8}
+#adm .list{display:grid;gap:8px;max-height:300px;overflow:auto}
+#adm .it2{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;background:#07090d;padding:8px}
+#adm .it2 img{width:72px;height:54px;object-fit:cover}
+#adm .it2 small{display:block;color:#8a97a8}
+#adm .del{min-height:44px;padding:0 14px;border:1px solid #ff6b5a;background:none;color:#ff6b5a;font-weight:700;cursor:pointer;font-family:inherit}
+#adm .del.sure{background:#ff6b5a;color:#fff}
+#admX{position:absolute;right:10px;top:10px;width:44px;height:44px;background:none;border:0;color:#eef4fa;font-size:26px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="bar">날짜가 정해지지 않아도 상담할 수 있습니다 · <a href="tel:01089943324">010-8994-3324</a></div>
+<header><div class="w">
+  <a class="logo" href="#top"><img src="logo-mark.png" alt="">주파수</a>
+  <nav><a href="#service">서비스</a><a href="#estimate">예상 견적</a><a href="#cases">행사 사례</a><a href="#show">공연·섭외</a><a href="#faq">자주 묻는 질문</a></nav>
+  <a class="btn" href="#contact">행사 문의</a>
+</div></header>
+
+<main id="top">
+<section class="w">
+  <div class="hero">
+    <div>
+      <div class="kinds"><span>학교 축제</span><span>체육대회</span><span>학예회</span><span>마을 잔치</span><span>지역 축제</span><span>캐릭터 쇼</span></div>
+      <h1>우리의 가장 빛나는 순간에 <em>주파수</em>를 맞추다.</h1>
+      <p class="sub">행사 조명과 음향, 공연과 섭외까지 한 팀이 맡습니다. 경북·경남 어디든 찾아갑니다.</p>
+      <div class="acts"><a class="btn" href="#contact">행사 문의하기</a><a class="btn line" href="#estimate">예상 견적 보기</a></div>
+    </div>
+    <div class="mos">
+      <figure><img src="refs/r37.jpg" alt="동지중학교 감실골 축제 강당 무대 조명"></figure>
+      <figure><img src="refs/r31.jpg" alt="포항제철중 쇼콰이어 페스티벌 무대"></figure>
+      <figure><img src="refs/r22.jpg" alt="야외 데코타일 무대 공연"></figure>
+      <figure><img src="refs/r36.jpg" alt="계림고등학교 예술제 무대"></figure>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>50만 원부터</b><span>조명 · 음향 각각, VAT 별도</span></div>
+    <div><b>경주·포항<br>울산·영천</b><span>출장비 없이 갑니다</span></div>
+    <div><b>설치부터 철수까지</b><span>처음 상담한 팀이 끝까지</span></div>
+    <div><b>현역 공연팀</b><span>무대 위에서 필요한 걸 압니다</span></div>
+  </div>
+</section>
+
+<section class="sec gray" id="service"><div class="w">
+  <div class="hd2"><h2>조명이 주력, 음향은 기본</h2><p>필요한 장비만 골라 직접 싣고 와서 설치하고, 행사가 끝날 때까지 운영합니다.</p></div>
+  <div class="svc">
+    <article class="sv">
+      <div class="ph"><img src="refs/r31.jpg" alt="강당 무대 무빙 라이트" loading="lazy"></div>
+      <div class="tx">
+        <h3>조명 <small>주력</small></h3>
+        <p>무빙 라이트 빔과 블라인더로 강당도 공연장처럼 만듭니다. 공연 흐름에 맞춰 콘솔에서 직접 큐를 넣습니다.</p>
+        <dl class="spec"><div><dt>무빙</dt><dd>Moving Wash 4 · Moving Beam 4 · 화이트 등</dd></div><div><dt>효과</dt><dd>4구 블라인더 · LED 파라이트 · 900W Hazer</dd></div><div><dt>운영</dt><dd>조명 콘솔 · 스탠드 · 전담 오퍼레이터</dd></div></dl>
+        <div class="price"><b>500,000원</b><span>부터 · VAT 별도</span></div>
+      </div>
+    </article>
+    <article class="sv">
+      <div class="ph"><img src="refs/r12.jpg" alt="야외 행사 무대 옆 스피커" loading="lazy"></div>
+      <div class="tx">
+        <h3>음향</h3>
+        <p>강당, 체육관, 운동장 어디서든 말소리와 음악이 끝자리까지 들리게 스피커를 놓고 믹서 앞에서 소리를 맞춥니다.</p>
+        <dl class="spec"><div><dt>스피커</dt><dd>JBL 메인 스피커 + 서브우퍼</dd></div><div><dt>믹서</dt><dd>16채널 믹서</dd></div><div><dt>마이크</dt><dd>카날스 4채널 무선 마이크</dd></div></dl>
+        <div class="price"><b>500,000원</b><span>부터 · VAT 별도</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="mini">
+    <div><img src="eq/trs.jpg" alt="미니트러스" loading="lazy"><div><h3>미니트러스</h3><p>가로 4m × 높이 2m, 포토존·무대 백월용</p><b>200,000원</b></div></div>
+    <div><img src="eq/tile.jpg" alt="데코타일 바닥" loading="lazy"><div><h3>데코타일 바닥</h3><p>무대 바닥 마감, 보유 28장</p><b>200,000원</b></div></div>
+  </div>
+  <p class="glab">보유 장비<span>옆으로 넘겨 보세요</span></p>
+  <div class="gear" id="gear"></div>
+</div></section>
+
+<section class="sec" id="estimate"><div class="w">
+  <div class="hd2"><h2>예상 견적</h2><p>고르면 바로 계산됩니다. 정확한 금액은 행사 내용을 듣고 확정합니다.</p></div>
+  <div class="est">
+    <div>
+      <div class="picks" id="picks"></div>
+      <fieldset class="zone" id="zone"><legend>행사 지역</legend><div class="zg" id="zoneG"></div></fieldset>
+      <div class="rules">
+        <span>조명과 음향을 함께, 또는 조명이나 음향에 트러스와 바닥까지 함께 맡기면 100,000원 할인</span>
+        <span>운영 시간은 구성에 따라 기본 3~4시간, 넘기면 시간당 50,000원</span>
+      </div>
+    </div>
+    <aside class="card" aria-live="polite">
+      <dl id="lines"></dl>
+      <div class="tot"><span>예상 금액</span><b id="total">0원</b></div>
+      <p class="nt">VAT 별도 · 공연·대형 장비는 별도 견적</p>
+      <a class="btn red" href="#contact" id="toContact">이 구성으로 문의하기</a>
+    </aside>
+  </div>
+</div></section>
+
+<section class="sec gray" id="cases"><div class="w">
+  <div class="hd2"><div><div class="realtag" aria-hidden="true"><i></i><span>REAL · 실제 현장 <em id="caseN">35</em>건</span></div><h2>행사 사례</h2></div><p>연출 사진 없이, 저희가 직접 맡은 실제 행사만 올립니다. 사진을 누르면 크게 볼 수 있습니다.</p></div>
+  <div class="cases" id="caseGrid"></div>
+  <div class="more"><button class="btn line" id="moreBtn" type="button">사례 더 보기</button></div>
+  <div class="hist">
+    <div class="hban">
+      <div class="hb-l"><small>대표 현장 경력</small><div class="hb-y"><b>2017</b><svg viewBox="0 0 220 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hbg" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#3ef2c8"/></linearGradient></defs><path d="M0 20H80L88 8L98 32L108 4L118 36L128 12L136 20H220" fill="none" stroke="url(#hbg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><b class="now">NOW</b></div></div>
+    </div>
+    <div class="wall">
+      <div class="whead"><h3>함께한 학교</h3><span class="hsub">2017 – 현재 · 축제 · 체육대회 · 운동회</span></div>
+      <div class="mq"><div class="mq-t"><ul class="mq-l"><li><small>경주</small><span>선덕여자중학교</span></li><li><small>포항</small><span>포항여자전자고등학교</span></li><li><small>영덕</small><span>영해중 · 고등학교</span></li><li><small>경주</small><span>경주여자중학교</span></li><li><small>경주</small><span>경주공업고등학교</span></li><li><small>포항</small><span>동지중학교</span></li><li><small>영천</small><span>영동고등학교</span></li><li><small>경주</small><span>안강전자고등학교</span></li><li><small>경주</small><span>경주중학교</span></li><li><small>경주</small><span>불국중학교</span></li><li><small>경주</small><span>계림고등학교</span></li><li><small>경주</small><span>효청보건고등학교</span></li><li><small>경주</small><span>경주여자고등학교</span></li></ul></div></div>
+      <div class="mq rev"><div class="mq-t"><ul class="mq-l"><li><small>경주</small><span>선덕여자고등학교</span></li><li><small>포항</small><span>동지여자중학교</span></li><li><small>영천</small><span>영동중학교</span></li><li><small>영천</small><span>영천중학교</span></li><li><small>포항</small><span>동성고등학교</span></li><li><small>포항</small><span>장성고등학교</span></li><li><small>경주</small><span>모화초등학교</span></li><li><small>포항</small><span>동지고등학교</span></li><li><small>포항</small><span>포항양학중학교</span></li></ul></div></div>
+    </div>
+    <p class="hnote">사진으로 남기지 못한 행사까지 포함한 기록입니다 · 그 밖의 지역 행사 다수</p>
+  </div>
+</div></section>
+
+<section class="sec" id="show"><div class="w">
+  <div class="hd2"><h2>공연도 함께합니다</h2><p>주파수는 직접 무대에 서는 공연팀이기도 합니다.</p></div>
+  <div class="show">
+    <div><h3>주파수가 직접 하는 공연</h3><p>오프닝, 축하 공연, 버스킹, 인형탈 캐릭터 쇼까지 행사 흐름에 맞춰 구성합니다. 무대에 서 본 사람이 만드는 무대라, 공연하는 입장에서 불편한 점을 미리 챙깁니다.</p><ul><li>오프닝 공연</li><li>축하 공연</li><li>버스킹</li><li>캐릭터 쇼</li></ul></div>
+    <div><h3>공연팀 섭외</h3><p>가수, 밴드, 댄스팀, 사회자 등 행사에 필요한 공연팀을 찾아 일정과 조건을 맞춰 연결합니다.</p><ul><li>가수 · 밴드</li><li>댄스팀</li><li>사회자(MC)</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec gray" id="faq"><div class="w pf">
+  <div>
+    <h2>진행 순서</h2>
+    <ol class="steps">
+      <li><b>문의</b><span>날짜, 장소, 관객 수를 알려 주세요.</span></li>
+      <li><b>구성 제안과 견적</b><span>필요한 장비만 골라 견적을 드립니다.</span></li>
+      <li><b>설치와 리허설</b><span>행사 전에 소리와 조명을 맞춰 봅니다.</span></li>
+      <li><b>현장 운영과 철수</b><span>상담한 사람이 끝까지 콘솔 앞에 있습니다.</span></li>
+    </ol>
+  </div>
+  <div class="faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>행사 날짜가 아직 정해지지 않았는데 문의해도 되나요?</summary><p>네. 예산을 잡거나 업체를 검토하는 단계에서 연락 주시면 필요한 구성과 견적 기준을 먼저 정리해 드립니다.</p></details>
+    <details><summary>가격에 부가세가 포함되어 있나요?</summary><p>홈페이지에 표시된 가격은 모두 부가세 별도입니다.</p></details>
+    <details><summary>운영 시간은 얼마나 되나요?</summary><p>구성에 따라 기본 3~4시간이며, 넘기면 시간당 50,000원이 추가됩니다.</p></details>
+    <details><summary>어디까지 와 주시나요?</summary><p>경주에서 출발해 편도 약 2시간 이내를 우선으로 합니다. 거리와 일정은 행사마다 확인해 안내합니다.</p></details>
+    <details><summary>출장비는 얼마인가요?</summary><p>경주 · 포항 · 울산 · 영천은 출장비가 없습니다. 약 100km 이내(대구 · 부산 · 경산 등)는 100,000원, 100~150km(창원 · 김해 · 구미 · 안동 등)는 200,000원이며, 그보다 먼 지역은 따로 상담해 드립니다. 예상 견적에서 지역을 고르면 바로 계산됩니다.</p></details>
+    <details><summary>할인은 어떻게 되나요?</summary><p>조명과 음향을 함께 맡기거나, 조명 또는 음향에 트러스와 바닥까지 함께 맡기면 100,000원이 할인됩니다.</p></details>
+    <details><summary>관객이 많은 큰 행사도 되나요?</summary><p>네. 큰 축제나 본격적인 공연에는 대형 음향과 무대 장비를 따로 준비해 별도로 견적을 드립니다.</p></details>
+  </div>
+</div></section>
+
+<section class="sec" id="contact"><div class="w">
+  <div class="hd2"><h2>행사 문의</h2><p>적어 주신 내용으로 문자나 메일을 바로 보낼 수 있습니다.</p></div>
+  <div class="ct">
+    <div class="info">
+      <div><small>전화</small><a href="tel:01089943324">010-8994-3324</a></div>
+      <div><small>이메일</small><a href="mailto:hjhj3324@naver.com">hjhj3324@naver.com</a></div>
+      <div><small>지역</small><b id="rArea">어디서 하시나요?</b><span class="free" id="rBadge">출장비 무료</span><small class="fcity" id="rCity">경주 · 포항 · 울산 · 영천</small></div>
+    </div>
+    <form id="ask" novalidate>
+      <label>학교·기관·단체명<input id="fOrg" placeholder="예: ○○고등학교"></label>
+      <label>담당자<input id="fName"></label>
+      <label>연락처<input id="fTel" inputmode="tel"></label>
+      <label>행사 날짜<input id="fDate" placeholder="예: 11월 중순, 미정"></label>
+      <label class="full">행사 지역<input id="fArea" placeholder="예: 포항시 북구, 울산 남구" autocomplete="address-level2"><small id="fAreaHint" class="ahint" aria-live="polite"></small></label>
+      <label>장소<select id="fPlace"><option>강당·체육관</option><option>실내(교실·회관)</option><option>야외(운동장·광장)</option><option>미정</option></select></label>
+      <label>예상 인원<input id="fPpl" placeholder="예: 400명"></label>
+      <div class="full"><span style="font-size:14px;font-weight:700">관심 구성</span><div class="chk" id="fKinds"></div></div>
+      <label class="full">요청 사항<textarea id="fMemo" placeholder="공연 팀 수, 마이크 개수, 리허설 가능 시간 등"></textarea></label>
+      <div class="full send"><button class="btn red" type="button" id="sms">문자로 보내기</button><button class="btn" type="button" id="mail">메일로 보내기</button><button class="btn line" type="button" id="copy">내용 복사</button></div>
+      <p class="full msg" id="fMsg" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="cta"><div class="w">
+  <h2>행사 날짜가 정해지면 먼저 연락 주세요</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#contact">행사 문의하기</a><a class="btn line" href="tel:01089943324">010-8994-3324</a></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div><b>주파수</b><br>우리의 가장 빛나는 순간에 주파수를 맞추다.</div>
+  <dl><dt>상호</dt><dd>주파수</dd><dt>대표</dt><dd>유지혁</dd><dt>사업자등록번호</dt><dd>106-18-92157</dd><dt>주소</dt><dd>경상북도 경주시 산업로 1762, 108호</dd><dt>전화</dt><dd>010-8994-3324</dd><dt>이메일</dt><dd>hjhj3324@naver.com</dd></dl>
+</div></footer>
+
+<dialog id="lb"><div class="lbbar" id="lbBar" hidden><i></i></div><img id="lbImg" alt=""><div class="cap"><div><b id="lbT"></b><br><span id="lbW"></span></div><div class="nv"><button type="button" id="lbP" aria-label="이전 사진">‹</button><button type="button" id="lbN" aria-label="다음 사진">›</button><button type="button" id="lbX" aria-label="닫기">×</button></div></div></dialog>
+
+<button class="btn admb" id="admBtn" type="button" hidden>사진 관리</button>
+<button class="btn admb admb2" id="txtBtn" type="button" hidden>글자 수정</button>
+<button class="btn admb admb3" id="swBtn" type="button" hidden>사진 바꾸기</button>
+<div id="swBar" hidden role="region" aria-label="사진 바꾸기"><p id="swMsg">바꿀 사진을 누르세요.</p><button type="button" class="btn line" id="swDone">끝내기</button></div>
+<input type="file" id="swFile" accept="image/*" hidden>
+<div id="tEdBar" hidden role="region" aria-label="글자 수정"><p id="tEdMsg">점선 글자를 눌러 고친 뒤 저장하세요.</p><button type="button" class="btn" id="tSave">저장</button><button type="button" class="btn line" id="tCancel">취소</button><button type="button" class="btn line" id="tReset">원래대로</button><div class="sp" id="tSp"><span>자간</span><button type="button" data-sp="ls:-1" aria-label="자간 좁게">−</button><b id="tLs">0</b><button type="button" data-sp="ls:1" aria-label="자간 넓게">+</button><span>줄간격</span><button type="button" data-sp="lh:-1" aria-label="줄간격 좁게">−</button><b id="tLh">기본</b><button type="button" data-sp="lh:1" aria-label="줄간격 넓게">+</button></div></div>
+<dialog id="adm" aria-label="사진 관리"><div style="position:relative"><button type="button" id="admX" aria-label="닫기">×</button></div>
+<form class="in" id="admF">
+ <h3>사진 관리</h3>
+ <p style="margin:0;font-size:14px;color:#8a97a8">편집 권한이 있는 사람에게만 보입니다. 사진은 자동으로 줄여서 올라갑니다.</p>
+ <label>사진 파일<input type="file" id="aFile" accept="image/*"></label>
+ <label>넣을 곳<select id="aSlot"><option value="ref">행사 사례 (맨 앞에 추가)</option><option value="eq">보유 장비 사진 바꾸기</option></select></label>
+ <div id="aRef" style="display:grid;gap:12px">
+  <label>사례 제목<input id="aT" placeholder="예: 경주 ○○고등학교 축제/조명 렌탈"></label>
+  <label>장소·종류<input id="aW" placeholder="예: 학교 축제 · 강당"></label>
+  <label>맡은 것<input id="aI" placeholder="예: 조명, 음향"></label>
+ </div>
+ <label id="aEqL">어떤 장비<select id="aEq"></select></label>
+ <button class="btn" id="aGo">올리기</button>
+ <p class="msg" id="aMsg" role="status"></p>
+ <h3 style="margin-top:8px">올린 사진</h3>
+ <div class="list" id="aList"></div>
+</form></dialog>
+<script>
+const BAKED={"t": {"eq:데코타일 바닥 마감": "데코타일 바닥", "eq:미니트러스": "트러스", "h:150gs3b:1": "급한 행사도 빠르게", "h:16s2syq:1": "파 라이트 · 900W Hazer · 스탠드", "h:1ezdiw1:1": "구성은 줄이고 무대는 살리고", "h:1gool3u:1": "가까운 팀", "h:1hn78hs:1": "조명 콘솔 ·  전담 오퍼레이터", "h:1i08jk9:1": "무대를 아는 팀", "h:1jtjq7k:1": "행사 규모에 맞춘 조명과 음향", "h:enc72i:1": "Moving Beam 4 · 4구 블라인더 4 등", "h:m4d06a:1": "경주 · 포항 · 울산 · 영천. 그 외 지역은 거리별 출장비가 추가됩니다.", "h:ohnl4o:1": "경주중학교 축제", "h:q37m0o:1": "운영 시간은 기본 3~4시간,기본 출장 지역 : 경주 · 포항 · 울산 · 영천. 그 외 지역은 거리별 출장비가 추가됩니다.", "h:rgesdo:1": "맞춤 예산", "h:rx2ybk:1": "같은 무대도 빛에 따라 달라 보입니다. 행사 성격에 맞게 조명을 짜고 끝까지 직접 운영합니다.", "h:u6wr1w:1": "공연도 저희가 합니다", "h:x0z9is:1": "서 본 사람이 만드는 무대", "ref:refs/r03.jpg:p": "영천-영천고등학교 축제", "ref:refs/r03.jpg:t": "영천고등학교 축제/조명", "ref:refs/r04.jpg:i": "조명, 음향,캐릭터", "ref:refs/r04.jpg:j": "캐릭터 공연 · 음향 · 조명", "ref:refs/r04.jpg:p": "경주-내남초등학교 학교폭력 근절행사", "ref:refs/r04.jpg:t": "내남초등학교/캐릭터 공연/음향/조명 렌탈", "ref:refs/r05.jpg:t": "포항 세명고등학교 축제/조명", "ref:refs/r06.jpg:p": "경주-신라체전", "ref:refs/r06.jpg:t": "경주 음악박물관 신라체전/조명", "ref:refs/r07.jpg:p": "포항-대잠초등학교 학교폭력 근절행사", "ref:refs/r07.jpg:t": "포항 대잠초등학교 강당/", "ref:refs/r08.jpg:i": "음향", "ref:refs/r08.jpg:j": "음향", "ref:refs/r08.jpg:p": "영천-영동고등학교 명랑운동회", "ref:refs/r08.jpg:t": "영천 영동고등학교 명랑운동회/음향 렌탈", "ref:refs/r09.jpg:p": "경주-계림중학교 예술제", "ref:refs/r10.jpg:j": "캐릭터 공연", "ref:refs/r10.jpg:p": "화랑마을 학교폭력 근절행사", "ref:refs/r12.jpg:j": "음향", "ref:refs/r12.jpg:p": "경주-르네상스 중심권역 야외행사", "ref:refs/r14.jpg:j": "조명", "ref:refs/r14.jpg:p": "경주-선덕여자고등학교 수능대박기원 행사", "ref:refs/r14.jpg:t": "경주 선덕여자고등학교 수능대박기원 행사/조명 렌탈", "ref:refs/r18.jpg:j": "조명", "ref:refs/r18.jpg:p": "경주- 월정교 천년의 물결 행사", "ref:refs/r18.jpg:t": "경주 월정교 천년의 물결 행사/조명 렌탈", "ref:refs/r20.jpg:j": "조명", "ref:refs/r20.jpg:p": "포항-포항제철중학교 제6회  쇼과이어 페스티벌", "ref:refs/r20.jpg:t": "포항제철중학교 쇼과이어 페스티벌/조명 렌탈", "ref:refs/r22.jpg:t": "포항-J.K컴퍼니 버스킹 행사/데코타일", "ref:refs/r22.jpg:w": "야외 · 데코타일", "ref:refs/r23.jpg:p": "경주-공연으로 만나는 천년신라 · APEC 2025 버스킹", "ref:refs/r23.jpg:t": "경주 문화관1918 공연으로 만나는 천년신라 · APEC 2025 버스킹/비보이 공연", "ref:refs/r24.jpg:i": "데코타일, 공연,트러스,음향", "ref:refs/r24.jpg:t": "경주-해오름페스타/공연,데코타일,음향,조명,트러스", "ref:refs/r24.jpg:w": "야외 공연 · 데코타일", "ref:refs/r25.jpg:i": "공연", "ref:refs/r25.jpg:p": "안동테마파크 행사", "ref:refs/r25.jpg:t": "안동테마파크/비보이 공연", "ref:refs/r25.jpg:w": "야외 공연", "ref:refs/r26.jpg:p": "경주-공연으로 만나는 천년신라 · APEC 2025 폐막식", "ref:refs/r26.jpg:t": "경주 봉황대 공연으로 만나는 천년신라 · APEC 2025 폐막식/비보이 공연", "ref:refs/r28.jpg:i": "데코타일", "ref:refs/r28.jpg:j": "데코타일,음향", "ref:refs/r28.jpg:p": "경주-공연으로 만나는 천년신라 · APEC 2025", "ref:refs/r28.jpg:t": "경주 봉황대 공연으로 만나는 천년신라 · APEC 2025/데코타일 렌탈", "ref:refs/r28.jpg:w": "야외·데코타일", "ref:refs/r29.jpg:j": "데코타일", "ref:refs/r29.jpg:p": "경주-공연으로 만나는 천년신라 · APEC 2025 버스킹", "ref:refs/r29.jpg:t": "경주 문화관1918 공연으로 만나는 천년신라 · APEC 2025 버스킹/데코타일 렌탈", "ref:refs/r30.jpg:i": "데코타일", "ref:refs/r30.jpg:j": "데코타일", "ref:refs/r30.jpg:p": "경주-공연으로 만나는 천년신라 · APEC 2025 버스킹", "ref:refs/r30.jpg:t": "경주 숭혜전 소공원 공연으로 만나는 천년신라 · APEC 2025 버스킹/데코타일 렌탈", "ref:refs/r30.jpg:w": "야외· 데코타일", "ref:refs/r31.jpg:j": "조명", "ref:refs/r31.jpg:p": "포항-포항제철중학교 제7회 쇼콰이어 페스티벌", "ref:refs/r31.jpg:t": "포항제철중학교 제7회 쇼콰이어 페스티벌/조명 렌탈", "ref:refs/r32.jpg:j": "조명", "ref:refs/r32.jpg:p": "경주-댄스인아트컴퍼니 벨리댄스 페스티벌", "ref:refs/r32.jpg:t": "경주 화랑마을 알비나댄스 페스티벌/조명 렌탈", "ref:refs/r33.jpg:i": "데코타일", "ref:refs/r33.jpg:j": "데코타일 ,트러스", "ref:refs/r33.jpg:p": "경주-선덕여자고등학교 운동회", "ref:refs/r33.jpg:t": "경주 황성공원 선덕여자고등학교 운동회/데코타일  렌탈", "ref:refs/r33.jpg:w": "운동회 · 데코타일 무대", "ref:refs/r34.jpg:i": "데코타일", "ref:refs/r34.jpg:j": "데코타일,트러스", "ref:refs/r34.jpg:p": "부산 플리마켓 페스티벌", "ref:refs/r34.jpg:t": "부산 플리마켓,페스티벌/데코타일 렌탈", "ref:refs/r34.jpg:w": "야외 · 데코타일", "ref:refs/r35.jpg:j": "조명", "ref:refs/r35.jpg:p": "경주-경주중학교 축제", "ref:refs/r35.jpg:t": "경주중학교 축제/조명 렌탈", "ref:refs/r35.jpg:w": "축제·강당", "ref:refs/r36.jpg:j": "조명", "ref:refs/r36.jpg:p": "경주-계림고등학교 예술제", "ref:refs/r36.jpg:t": "경주 계림고등학교 예술제/조명 렌탈", "ref:refs/r37.jpg:j": "조명", "ref:refs/r37.jpg:p": "포항-동지중학교 감실골 축제", "ref:refs/r37.jpg:t": "포항동지중학교 감실골 축제/조명 렌탈", "ref:refs/r39.jpg:t": "포항-동지여자중학교 축제/조명", "ref:refs/r48.jpg:j": "조명", "ref:refs/r48.jpg:t": "상주 공검초등학교 제14회 찾아가는 행복 콘서트/조명 렌탈", "ref:refs/r63.jpg:p": "창원-플리마켓 페스티벌 행사", "ref:refs/r63.jpg:t": "창원 거리축제/비보이 공연", "ref:refs/r65.jpg:p": "경주-세계유산달빛기행", "ref:refs/r65.jpg:t": "경주 첨성대/비보이 공연", "ref:refs/r66.jpg:t": "경주 한옥 마당 공연"}, "s": {}, "ph": [{"asset": "67c57f3d694eb43f2e759a5c1dd49e8a", "pk": "s:refs/r31.jpg:1", "slot": "img", "ts": 1796640781436}, {"asset": "275a877aa63bc4bfd805d07a5d76228b", "pk": "s:refs/r22.jpg:1", "slot": "img", "ts": 1796640984474}, {"asset": "5c2fa480e1c4e631225a03b0454e299f", "eq": "16채널 디지털 믹서", "slot": "eq", "ts": 1796580809771}, {"pk": "ref:refs/r64.jpg", "slot": "hide", "ts": 1796650539443}, {"asset": "ca88ac831659ddc0207d4ff703312f53", "eq": "12인치 액티브 메인 스피커", "slot": "eq", "ts": 1796580762519}, {"asset": "2e4eb509f8210e22367a6d4970a18744", "pk": "s:refs/r37.jpg:1", "slot": "img", "ts": 1796640177968}, {"pk": "ref:refs/r02.jpg", "slot": "hide", "ts": 1796650543554}, {"pk": "ref:refs/r27.jpg", "slot": "hide", "ts": 1796650462968}, {"asset": "c2101f941761bb0014d22c93fc621c0b", "pk": "s:refs/r36.jpg:1", "slot": "img", "ts": 1796640764763}, {"asset": "71a784c15e8d5887b770d5b4c4503eca", "pk": "s:refs/r31.jpg:2", "slot": "img", "ts": 1796695536465}], "bm": {"67c57f3d694eb43f2e759a5c1dd49e8a": "img/67c57f3d.jpg", "275a877aa63bc4bfd805d07a5d76228b": "img/275a877a.jpg", "5c2fa480e1c4e631225a03b0454e299f": "img/5c2fa480.jpg", "ca88ac831659ddc0207d4ff703312f53": "img/ca88ac83.jpg", "2e4eb509f8210e22367a6d4970a18744": "img/2e4eb509.jpg", "c2101f941761bb0014d22c93fc621c0b": "img/c2101f94.jpg", "71a784c15e8d5887b770d5b4c4503eca": "img/71a784c1.jpg"}};
+const BLOB=a=>(BAKED.bm&&BAKED.bm[a])||'/_blob/'+a;
+const REFS=[{"t": "포항 동지여자중학교 축제/조명 렌탈", "w": "학교 축제 · 강당", "i": "조명", "img": "refs/r39.jpg"}, {"t": "포항야외행사 데코타일 렌탈", "w": "야외 · 데코타일", "i": "데코타일", "img": "refs/r22.jpg"}, {"t": "경주 해오름페스타 트러스/데코타일 렌탈/비보이 공연", "w": "야외 공연 · 데코타일", "i": "데코타일, 공연", "img": "refs/r24.jpg"}, {"t": "안동테마파크/비보이 공연", "w": "야외 공연", "i": "공연", "img": "refs/r25.jpg"}, {"t": "야외 데코타일 무대 공연", "w": "야외 공연 · 데코타일 무대", "i": "데코타일, 공연", "img": "refs/r27.jpg"}, {"t": "경주 봉황대 공연으로 만나는 천년신라 · APEC 2025/데코타일 렌탈", "w": "야외·데코타일", "i": "데코타일", "img": "refs/r28.jpg"}, {"t": "경주 봉황대 공연으로 만나는 천년신라 · APEC 2025 폐막식/비보이 공연", "w": "지역 공연 · 야외", "i": "공연", "img": "refs/r26.jpg"}, {"t": "경주 문화관1918 공연으로 만나는 천년신라 · APEC 2025 버스킹/비보이 공연", "w": "지역 공연 · 야외", "i": "공연", "img": "refs/r23.jpg"}, {"t": "상주 공검초등학교 제14회 찾아가는 행복 콘서트/조명 렌탈", "w": "초등학교 콘서트 · 강당", "i": "조명", "img": "refs/r48.jpg"}, {"t": "경주 문화관1918 공연으로 만나는 천년신라 · APEC 2025 버스킹/데코타일 렌탈", "w": "지역 공연 · 야외", "i": "공연", "img": "refs/r29.jpg"}, {"t": "경주 숭혜전 소공원 공연으로 만나는 천년신라 · APEC 2025 버스킹/데코타일 렌탈", "w": "야외· 데코타일", "i": "데코타일", "img": "refs/r30.jpg"}, {"t": "포항제철중학교 제7회 쇼콰이어 페스티벌/조명 렌탈", "w": "교내 합창 축제 · 강당", "i": "조명", "img": "refs/r31.jpg"}, {"t": "경주 화랑마을 알비나댄스 페스티벌/조명 렌탈", "w": "강당", "i": "조명", "img": "refs/r32.jpg"}, {"t": "경주 황성공원 선덕여자고등학교 운동회/데코타일 렌탈", "w": "운동회 · 데코타일 무대", "i": "데코타일", "img": "refs/r33.jpg"}, {"t": "부산 플리마켓,페스티벌/데코타일 렌탈", "w": "야외 · 데코타일", "i": "데코타일", "img": "refs/r34.jpg"}, {"t": "경주중학교 축제/조명 렌탈", "w": "축제·강당", "i": "조명", "img": "refs/r35.jpg"}, {"t": "경주 계림고등학교 예술제/조명 렌탈", "w": "학교 예술제 · 강당", "i": "조명", "img": "refs/r36.jpg"}, {"t": "포항동지중학교 감실골 축제/조명 렌탈", "w": "학교 축제 · 강당", "i": "조명", "img": "refs/r37.jpg"}, {"t": "포항제철중학교 쇼과이어 페스티벌/조명 렌탈", "w": "학교 · 체육관", "i": "조명", "img": "refs/r20.jpg"}, {"t": "경주 월정교 천년의 물결 행사/조명 렌탈", "w": "야외 · 야간", "i": "조명", "img": "refs/r18.jpg"}, {"t": "경주 선덕여자고등학교 수능대박기원 행사/조명 렌탈", "w": "야외 · 야간", "i": "조명", "img": "refs/r14.jpg"}, {"t": "야외 천막 무대", "w": "야외 무대", "i": "조명", "img": "refs/r12.jpg"}, {"t": "초등학교 강당 공연", "w": "초등학교 · 강당", "i": "조명, 음향", "img": "refs/r10.jpg"}, {"t": "학교 체육관 행사", "w": "학교 · 체육관", "i": "조명", "img": "refs/r09.jpg"}, {"t": "영천 영동고등학교 명랑운동회/음향 렌탈", "w": "학교 · 체육관", "i": "음향", "img": "refs/r08.jpg"}, {"t": "포항 대잠초등학교 강당 공연", "w": "초등학교 · 강당", "i": "조명, 음향", "img": "refs/r07.jpg"}, {"t": "경주 음악박물관 신라체전/조명 렌탈", "w": "야외 무대", "i": "조명", "img": "refs/r06.jpg"}, {"t": "포항 세명고등학교 축제/조명 렌탈", "w": "강당", "i": "조명", "img": "refs/r05.jpg"}, {"t": "내남초등학교/캐릭터 공연/음향/조명 렌탈", "w": "초등학교 · 강당", "i": "조명, 음향,캐릭터", "img": "refs/r04.jpg"}, {"t": "경주 한옥 마당 공연", "w": "야외 · 한옥 마당", "i": "공연", "img": "refs/r66.jpg"}, {"t": "경주 첨성대/비보이 공연", "w": "공연", "i": "공연", "img": "refs/r65.jpg"}, {"t": "비보이 공연", "w": "공연", "i": "공연", "img": "refs/r64.jpg"}, {"t": "창원 거리축제/비보이 공연", "w": "공연", "i": "공연", "img": "refs/r63.jpg"}, {"t": "학교 체육관 행사", "w": "학교 · 체육관", "i": "조명", "img": "refs/r03.jpg"}, {"t": "한옥 마당 공연", "w": "야외 · 한옥 마당", "i": "공연", "img": "refs/r02.jpg"}];
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>n.toLocaleString('ko-KR')+'원';
+
+/* ---- 글자 덮어쓰기 ---- */
+let OV={},STY={};const DEF=new Map();
+const applySty=(src)=>{const S=src||STY;document.querySelectorAll('[data-tk]').forEach(el=>{const s=S[el.dataset.tk]||{};const ls=s.ls?s.ls+'em':'',lh=s.lh?String(s.lh):'';if(el.style.letterSpacing!==ls)el.style.letterSpacing=ls;if(el.style.lineHeight!==lh)el.style.lineHeight=lh;});};
+const T=(k,d)=>Object.prototype.hasOwnProperty.call(OV,k)?OV[k]:d;
+const tk=(k,d)=>`data-tk="${esc(k)}" data-def="${esc(d)}"`;
+const hk=t=>{let h=5381;for(const c of t)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36);};
+const putText=(el,t)=>{el.innerHTML=esc(t).replace(/\n/g,'<br>');};
+const getText=el=>((el.innerText||'').trim()?el.innerText:el.textContent).replace(/ /g,' ').replace(/\n{2,}/g,'\n').trim();
+(()=>{const SKIP='script,style,svg,dialog,#gear,#picks,#lines,#caseGrid,#fKinds,#ask,.tot,.admb,#tEdBar,[aria-live]';const seen={};
+ document.querySelectorAll('.bar,main h1,main h2,main h3,main p,main li,main b,main span,main small,main dt,main dd,main a,main figcaption,main summary,footer b,footer div,footer dt,footer dd').forEach(el=>{
+  if(el.closest(SKIP)||el.id||el.closest('[data-tk]'))return;
+  if([...el.children].some(c=>c.tagName!=='BR'))return;
+  const t=getText(el);if(!t)return;
+  const base='h:'+hk(t);seen[base]=(seen[base]||0)+1;const k=base+':'+seen[base];
+  el.dataset.tk=k;DEF.set(k,t);});})();
+const syncMq=()=>{document.querySelectorAll('.mq-t').forEach(t=>{const o=t.querySelector('.mq-l:not(.clone)');let c=t.querySelector('.mq-l.clone');if(!c){c=document.createElement('ul');c.className='mq-l clone';c.setAttribute('aria-hidden','true');t.appendChild(c);}c.innerHTML=o.innerHTML;c.querySelectorAll('[data-tk],[contenteditable]').forEach(x=>{x.removeAttribute('data-tk');x.removeAttribute('contenteditable');x.removeAttribute('data-def');});});};
+const applyText=()=>{document.querySelectorAll('[data-tk]').forEach(el=>{if(el.isContentEditable)return;const k=el.dataset.tk;const d=DEF.has(k)?DEF.get(k):(el.dataset.def??'');const t=T(k,d);if(getText(el)!==t)putText(el,t);});applySty();syncMq();};
+
+/* ---- 장비 ---- */
+const EQ=[['무빙 라이트','mov'],['4구 블라인더','bld'],['LED 파라이트','par'],['조명 스탠드','std'],['조명 콘솔','con'],['메인 스피커','spk_main'],['서브우퍼','sub'],['일반 스피커','spk2'],['16채널 믹서','mix'],['4채널 무선 마이크','mic'],['트러스','trs'],['데코타일 바닥','tile']];
+const EQOLD={'16채널 디지털 믹서':'mix','12인치 액티브 메인 스피커':'spk_main'};
+let PH=[],EQPH={},PIMG={};
+const PI=(k,d)=>PIMG[k]||d;
+(()=>{const seen={};document.querySelectorAll('header img,main img').forEach(im=>{if(im.closest('#gear,#caseGrid'))return;const s=im.getAttribute('src');seen[s]=(seen[s]||0)+1;im.dataset.pk='s:'+s+':'+seen[s];im.dataset.orig=s;});})();
+const applyImg=()=>{document.querySelectorAll('img[data-pk]').forEach(im=>{const s=PI(im.dataset.pk,im.dataset.orig);if(im.getAttribute('src')!==s)im.setAttribute('src',s);});};
+const renderEq=()=>{$('#gear').innerHTML=EQ.filter(([n,f])=>!HID.has('eq:'+f)).map(([n,f])=>`<figure><button type="button" class="xdel" data-hide="eq:${f}" aria-label="${esc(n)} 사진 빼기">✕</button><img src="${esc(PI('eq:'+f,EQPH[f]||'eq/'+f+'.jpg'))}" data-pk="eq:${f}" data-orig="${esc(EQPH[f]||'eq/'+f+'.jpg')}" alt="${esc(n)}" loading="lazy"><figcaption ${tk('eq:'+f,n)}>${esc(T('eq:'+f,n))}</figcaption></figure>`).join('');};
+
+/* ---- 예상 견적 ---- */
+const ITEMS=[{k:'lit',n:'조명',d:'무빙 라이트 · 블라인더 · 파라이트, 콘솔 운영',p:500000,on:true},{k:'snd',n:'음향',d:'스피커 · 믹서 · 무선 마이크, 설치와 운영',p:500000,on:true},{k:'trs',n:'미니트러스',d:'가로 4m 포토존 · 무대 백월 프레임',p:200000},{k:'tile',n:'데코타일 바닥',d:'무대 바닥 마감 (보유 28장)',p:200000},{k:'show',n:'공연 · 섭외',d:'직접 공연, 캐릭터 쇼, 공연팀 섭외',p:0},{k:'big',n:'대형 음향 · 무대 장비',d:'관객이 많은 큰 행사',p:0}];
+$('#picks').innerHTML=ITEMS.map(i=>`<label class="pk"><input type="checkbox" id="o-${i.k}"${i.on?' checked':''}><b>${esc(i.n)}</b><i>${i.p?won(i.p):'별도 견적'}</i><span>${esc(i.d)}</span></label>`).join('');
+const ck=k=>$('#o-'+k).checked;
+const ZONES=[{k:'z0',n:'경주 · 포항 · 울산 · 영천',s:'무료 지역',p:0},{k:'z1',n:'약 100km 이내',e:'대구 · 경산 · 부산 · 청도 · 영덕',s:'100km 이내',p:100000},{k:'z2',n:'100~150km',e:'창원 · 김해 · 구미 · 안동',s:'100~150km',p:200000},{k:'z3',n:'150km 이상',e:'상주 · 영주 · 진주 · 거제 등',s:'150km 이상',p:-1}];
+$('#zoneG').innerHTML=ZONES.map((z,i)=>`<label class="zo"><input type="radio" name="zone" value="${z.k}"${i?'':' checked'}><b>${esc(z.n)}</b><i>${z.p===0?'출장비 무료':z.p>0?'+'+won(z.p):'별도 상담'}</i>${z.e?`<span>${esc(z.e)}</span>`:''}</label>`).join('');
+$('#zoneG').addEventListener('change',()=>calc());
+const calc=()=>{const L=[];let t=0;ITEMS.forEach(i=>{if(ck(i.k)){L.push([i.n,i.p?won(i.p):'별도 견적']);t+=i.p;}});
+ const dc=(ck('lit')&&ck('snd'))||((ck('lit')||ck('snd'))&&ck('trs')&&ck('tile'));
+ if(dc){L.push(['함께 맡기기 할인','−'+won(100000)]);t-=100000;}
+ const z=ZONES.find(z=>z.k===(document.querySelector('input[name=zone]:checked')||{}).value)||ZONES[0];
+ if(L.length){if(z.p===0)L.push(['출장비 ('+z.s+')','무료']);else if(z.p>0){L.push(['출장비 ('+z.s+')',won(z.p)]);t+=z.p;}else L.push(['출장비 ('+z.s+')','별도 상담']);}
+ $('#lines').innerHTML=L.length?L.map(([a,b])=>`<div${b.startsWith('−')?' class="dc"':''}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join(''):'<p class="empty">왼쪽에서 필요한 항목을 골라 주세요.</p>';
+ $('#total').textContent=t>0?won(t)+'~':(L.length?'별도 견적':'0원');return {L,t};};
+$('#picks').addEventListener('change',calc);calc();
+
+/* ---- 행사 사례 ---- */
+let REAL=[],shown=8,li=0;
+let HID=new Set();
+const ALL=()=>[...REAL,...REFS].filter(r=>!HID.has('ref:'+key(r)));
+const key=r=>r._id?'db:'+r._id:r.img;
+const JW=/^(트러스|데코타일|조명|음향|무대)$/;
+const splitT=r=>{const k='ref:'+key(r);const full=(T(k+':t',r.t)||'').trim();const seg=full.split('/').map(s=>s.trim()).filter(Boolean);
+ let p=seg[0]||'',jobs=seg.slice(1);const w=p.split(' ');
+ if(jobs.length&&w.length>1&&JW.test(w[w.length-1])){jobs.unshift(w.pop());p=w.join(' ');}
+ const j=jobs.length?jobs.join(' · '):(T(k+':i',r.i)||'').split(/[,·]/).map(s=>s.trim()).filter(Boolean).join(' · ');
+ return {p,j};};
+const renderCases=()=>{const A=ALL();$('#caseGrid').innerHTML=A.slice(0,shown).map((r,i)=>`<div class="csw"><button type="button" class="xdel" data-hide="ref:${esc(key(r))}" aria-label="사례 빼기">✕</button><button class="cs" type="button" data-i="${i}"><div class="ph"><em class="rb">실제 현장</em><img src="${esc(PI('ref:'+key(r),r.img))}" data-pk="ref:${esc(key(r))}" data-orig="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy"></div>${(()=>{const d=splitT(r),k='ref:'+key(r);return `<b class="pl" ${tk(k+':p',d.p)}>${esc(T(k+':p',d.p))}</b><span class="jobs" ${tk(k+':j',d.j)}>${esc(T(k+':j',d.j))}</span>`;})()}</button></div>`).join('');$('#moreBtn').hidden=shown>=A.length;const cn=$('#caseN');if(cn)cn.textContent=A.length;};
+$('#moreBtn').addEventListener('click',()=>{shown=Math.min(ALL().length,shown+8);renderCases();});
+const lb=$('#lb');
+let lbMode='case';const HERO=()=>[...document.querySelectorAll('.mos img')];
+const showLb=()=>{if(lbMode==='hero'){const H=HERO(),im=H[li];$('#lbImg').src=im.getAttribute('src');$('#lbImg').alt=im.alt;$('#lbT').textContent='';$('#lbW').textContent=(li+1)+' / '+H.length;return;}const A=ALL(),r=A[li];$('#lbImg').src=PI('ref:'+key(r),r.img);$('#lbImg').alt=r.t;const d=splitT(r),k='ref:'+key(r);$('#lbT').textContent=T(k+':p',d.p);$('#lbW').textContent=[T(k+':j',d.j)].filter(Boolean).join(' · ')+' · '+(li+1)+' / '+A.length;};
+document.querySelector('.mos').addEventListener('click',e=>{if(document.body.classList.contains('editing')||document.body.classList.contains('swapping'))return;const f=e.target.closest('figure');if(!f)return;lbMode='hero';li=HERO().indexOf(f.querySelector('img'));if(li<0)return;showLb();lb.showModal?lb.showModal():lb.setAttribute('open','');window.__lbHeroOpen&&window.__lbHeroOpen();});
+document.querySelectorAll('.mos figure').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','사진 크게 보기');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});});
+$('#caseGrid').addEventListener('click',e=>{if(document.body.classList.contains('editing'))return;const b=e.target.closest('[data-i]');if(!b)return;lbMode='case';li=+b.dataset.i;showLb();lb.showModal?lb.showModal():lb.setAttribute('open','');window.__lbHeroOpen&&window.__lbHeroOpen();});
+$('#lbP').addEventListener('click',()=>{const n=lbMode==='hero'?HERO().length:ALL().length;li=(li-1+n)%n;showLb();});
+$('#lbN').addEventListener('click',()=>{const n=lbMode==='hero'?HERO().length:ALL().length;li=(li+1)%n;showLb();});
+$('#lbX').addEventListener('click',()=>lb.close());
+let lbTimer=null,lbPlaying=false;const LB_MS=4000;
+const lbStop=()=>{clearInterval(lbTimer);lbTimer=null;};
+const lbBarReset=()=>{const i=$('#lbBar i');i.style.animation='none';void i.offsetWidth;i.style.animation=lbPlaying?`lbbar ${LB_MS}ms linear`:'none';};
+const lbStart=()=>{lbStop();if(!lbPlaying)return;lbBarReset();lbTimer=setInterval(()=>{const n=HERO().length;li=(li+1)%n;showLb();lbBarReset();},LB_MS);};
+const lbSetPlay=v=>{lbPlaying=v;lbStart();if(!v)lbBarReset();};
+['#lbP','#lbN'].forEach(s=>$(s).addEventListener('click',()=>{if(lbMode==='hero')lbStart();}));
+lb.addEventListener('close',()=>{lbStop();lbPlaying=false;});
+window.__lbHeroOpen=()=>{const hero=lbMode==='hero';$('#lbBar').hidden=!hero;if(hero)lbSetPlay(true);else{lbStop();lbPlaying=false;}};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lbP').click();if(e.key==='ArrowRight')$('#lbN').click();});
+
+const applyPhotos=()=>{shown=Math.min(shown,Math.max(8,ALL().length));const sorted=[...PH].sort((a,b)=>(b.ts||0)-(a.ts||0));
+ HID=new Set(sorted.filter(p=>p.slot==='hide'&&p.pk).map(p=>p.pk));
+ REAL=sorted.filter(p=>p.slot==='ref'&&p.asset).map(p=>({_id:p._id,t:p.t||'',w:p.w||'',i:p.items||'',img:BLOB(p.asset)}));
+ PIMG={};sorted.filter(p=>p.slot==='img'&&p.asset&&p.pk).reverse().forEach(p=>{PIMG[p.pk]=BLOB(p.asset);});
+ EQPH={};sorted.filter(p=>p.slot==='eq'&&p.asset).reverse().forEach(p=>{const f=EQOLD[p.eq]||p.eq;EQPH[f]=BLOB(p.asset);});
+ renderEq();renderCases();applyImg();renderAdmList();applyText();};
+renderEq();renderCases();syncMq();
+
+/* contact */
+const KINDS=['조명','음향','미니트러스','데코타일','공연·섭외','대형 장비'];
+$('#fKinds').innerHTML=KINDS.map((k,i)=>`<label><input type="checkbox" id="fk${i}" value="${esc(k)}">${esc(k)}</label>`).join('');
+$('#toContact').addEventListener('click',()=>{const map={lit:'조명',snd:'음향',trs:'미니트러스',tile:'데코타일',show:'공연·섭외',big:'대형 장비'};KINDS.forEach((k,i)=>{$('#fk'+i).checked=Object.entries(map).some(([key,v])=>v===k&&ck(key));});const {t}=calc();const zk=(document.querySelector('input[name=zone]:checked')||{}).value;const z=ZONES.find(x=>x.k===zk);if(z&&z.k!=='z0'&&!$('#fArea').value.trim()){$('#fArea').value=z.e;}if(!$('#fMemo').value&&t>0)$('#fMemo').value='홈페이지 예상 견적 '+won(t)+'~ (VAT 별도, 출장비 포함) 구성으로 문의합니다.';});
+const body=()=>{const v=id=>$(id).value.trim();const kinds=KINDS.filter((k,i)=>$('#fk'+i).checked).join(', ');
+ return `[주파수 행사 문의]\n기관: ${v('#fOrg')||'-'}\n담당자: ${v('#fName')||'-'}\n연락처: ${v('#fTel')||'-'}\n날짜: ${v('#fDate')||'미정'}\n지역: ${v('#fArea')||'-'}\n장소: ${$('#fPlace').value}\n인원: ${v('#fPpl')||'-'}\n관심 구성: ${kinds||'-'}\n요청: ${v('#fMemo')||'-'}`;};
+const ZRX=[['z0',/경주|포항|울산|영천/],['z1',/대구|경산|부산|청도|영덕|양산|기장|칠곡|밀양|군위/],['z2',/창원|마산|진해|김해|구미|안동|청송|의성|김천|성주|고령|울진|영양/]];
+$('#fArea').addEventListener('input',()=>{const a=$('#fArea').value.trim(),el=$('#fAreaHint'),bd=$('#rBadge'),ct=$('#rCity');
+ if(!a){el.textContent='';el.className='ahint';$('#rArea').textContent='어디서 하시나요?';bd.textContent='출장비 무료';bd.classList.remove('paid');ct.textContent='경주 · 포항 · 울산 · 영천';return;}
+ $('#rArea').textContent=a.length>14?a.slice(0,14)+'…':a;
+ const hit=ZRX.find(([k,rx])=>rx.test(a));const zk=hit?hit[0]:null;
+ if(zk){const r=document.querySelector('input[name=zone][value='+zk+']');if(r&&!r.checked){r.checked=true;calc();}}
+ if(zk==='z0'){el.textContent='✓ 출장비 무료 지역입니다';el.className='ahint ok';bd.textContent='출장비 무료';bd.classList.remove('paid');ct.textContent='경주 · 포항 · 울산 · 영천은 출장비 없이 갑니다';}
+ else if(zk==='z1'){el.textContent='약 100km 이내 지역 · 출장비 100,000원';el.className='ahint';bd.textContent='출장비 10만 원';bd.classList.add('paid');ct.textContent='약 100km 이내 · 예상 견적에도 반영됩니다';}
+ else if(zk==='z2'){el.textContent='100~150km 지역 · 출장비 200,000원';el.className='ahint';bd.textContent='출장비 20만 원';bd.classList.add('paid');ct.textContent='100~150km · 예상 견적에도 반영됩니다';}
+ else{el.textContent='거리에 따라 출장비가 추가될 수 있습니다. 문의 주시면 바로 안내해 드립니다.';el.className='ahint';bd.textContent='출장비 별도';bd.classList.add('paid');ct.textContent='거리에 따라 출장비가 추가됩니다';}});
+const need=()=>{if(!$('#fTel').value.trim()){$('#fMsg').textContent='연락처를 적어 주세요.';$('#fTel').focus();return false;}return true;};
+$('#sms').addEventListener('click',()=>{if(!need())return;location.href='sms:01089943324?body='+encodeURIComponent(body());});
+$('#mail').addEventListener('click',()=>{if(!need())return;location.href='mailto:hjhj3324@naver.com?subject='+encodeURIComponent('행사 문의 - '+($('#fOrg').value.trim()||'주파수 홈페이지'))+'&body='+encodeURIComponent(body());});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body());$('#fMsg').textContent='복사했습니다. 문자나 카톡에 붙여 넣어 보내 주세요.';}catch(e){$('#fMsg').textContent='복사하지 못했습니다. 직접 선택해 복사해 주세요.';}});
+
+
+/* ---- 주인 전용: 글자 수정 · 사진 관리 ---- */
+let renderAdmList=()=>{};
+if(!window.claude){OV=BAKED.t;STY=BAKED.s||{};PH=BAKED.ph.map((p,i)=>({_id:'b'+i,...p}));applyPhotos();}
+(async()=>{
+ const db=await window.claude?.use?.('db');if(!db)return;
+ const col=db.collection('photos');
+ col.onSnapshot(snap=>{PH=snap.docs.map(d=>({_id:d.id,...d.data()}));applyPhotos();},()=>{});
+ db.doc('site/text').onSnapshot(d=>{OV=(d.exists&&d.data().t&&typeof d.data().t==='object')?d.data().t:{};STY=(d.exists&&d.data().s&&typeof d.data().s==='object')?d.data().s:{};if(!document.body.classList.contains('editing'))applyText();},()=>{});
+ const assets=await window.claude.use('assets');const user=await window.claude.use('user');
+ const ok=assets&&(user?(await user.canEdit())!==false:true);if(!ok)return;
+ const adm=$('#adm'),msg=$('#aMsg');
+ $('#admBtn').hidden=false;$('#txtBtn').hidden=false;
+ const bar=$('#tEdBar'),tmsg=$('#tEdMsg');let editing=false,lastEl=null;
+ const ce=el=>{el.contentEditable='plaintext-only';if(el.contentEditable!=='plaintext-only')el.contentEditable='true';};
+ const defOf=el=>DEF.has(el.dataset.tk)?DEF.get(el.dataset.tk):(el.dataset.def??'');
+ const startEd=()=>{editing=true;document.querySelectorAll('details').forEach(d=>d.open=true);shown=ALL().length;renderCases();document.body.classList.add('editing');document.querySelectorAll('[data-tk]').forEach(ce);bar.hidden=false;$('#txtBtn').hidden=true;$('#admBtn').hidden=true;tmsg.textContent='점선 글자를 눌러 고친 뒤 저장하세요. 자간·줄간격은 글자를 누른 다음 − + 로 바꿉니다.';ED=JSON.parse(JSON.stringify(STY));spShow();};
+ const stopEd=()=>{editing=false;ED=null;document.body.classList.remove('editing');document.querySelectorAll('[data-tk]').forEach(el=>{el.removeAttribute('contenteditable');el.classList.remove('chg');});bar.hidden=true;$('#txtBtn').hidden=false;$('#admBtn').hidden=false;applyText();};
+ $('#txtBtn').addEventListener('click',startEd);
+ /* 사진 바꾸기 모드 */
+ let swapping=false,swImg=null;const swMsg=$('#swMsg');
+ $('#swBtn').hidden=false;
+ const swOn=()=>{swapping=true;shown=ALL().length;renderCases();applyImg();document.body.classList.add('swapping');$('#swBar').hidden=false;swMsg.textContent='사진을 누르면 바꾸기, 빨간 ✕를 누르면 빼기입니다. 빠진 자리는 뒤 사진이 바로 채웁니다.';};
+ const swOff=()=>{swapping=false;document.body.classList.remove('swapping');$('#swBar').hidden=true;};
+ $('#swBtn').addEventListener('click',swOn);$('#swDone').addEventListener('click',swOff);
+ document.addEventListener('click',async e=>{const x=e.target.closest('.xdel');if(!swapping||!x)return;e.preventDefault();e.stopPropagation();
+  if(!x.classList.contains('sure')){document.querySelectorAll('.xdel.sure').forEach(o=>{o.classList.remove('sure');o.textContent='✕';});x.classList.add('sure');x.textContent='한 번 더 누르면 빼기';setTimeout(()=>{if(x.isConnected){x.classList.remove('sure');x.textContent='✕';}},4000);return;}
+  const pk=x.dataset.hide;const im=x.parentElement.querySelector('img');
+  const row={slot:'hide',pk,thumb:im?im.getAttribute('src'):'',label:im?im.alt:'',ts:Date.now()};
+  PH.push({_id:'tmp'+row.ts,...row});applyPhotos();
+  swMsg.textContent='뺐습니다. 다시 넣으려면 사진 관리에서 해당 항목을 삭제하세요.';
+  try{await col.add(row);}catch(err){PH=PH.filter(p=>p._id!=='tmp'+row.ts);applyPhotos();swMsg.textContent='빼지 못했습니다. 다시 시도해 주세요.';}},true);
+ document.addEventListener('click',e=>{if(!swapping||e.target.closest('#swBar'))return;
+  const box=e.target.closest('img[data-pk],figure,.ph,.cs,.mini>div,.logo');if(!box)return;
+  const im=box.matches('img[data-pk]')?box:box.querySelector('img[data-pk]');if(!im)return;
+  e.preventDefault();e.stopPropagation();swImg=im;$('#swFile').value='';$('#swFile').click();},true);
+ $('#swFile').addEventListener('change',async()=>{const f=$('#swFile').files[0],im=swImg;if(!f||!im)return;
+  im.classList.add('busy');swMsg.textContent='사진을 줄이는 중…';
+  try{const blob=await shrink(f);swMsg.textContent='올리는 중…';const up=await assets.upload(blob,{type:'image/jpeg'});
+   await col.add({slot:'img',pk:im.dataset.pk,label:im.alt||'',asset:up.id,ts:Date.now()});
+   swMsg.textContent='바꿨습니다. 다른 사진도 눌러서 바꿀 수 있어요.';}
+  catch(err){swMsg.textContent='올리지 못했습니다'+(err&&err.code==='too_large'?' (사진이 너무 큽니다)':err&&err.code==='quota_or_state'?' (저장 공간이 가득 찼습니다)':'')+'. 다시 시도해 주세요.';}
+  finally{im.classList.remove('busy');}});
+ new MutationObserver(()=>{if(editing)document.querySelectorAll('[data-tk]:not([contenteditable])').forEach(ce);}).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',e=>{if(!editing)return;const t=e.target.closest('[data-tk]');if(t&&!e.target.closest('#tEdBar'))e.preventDefault();},true);
+ document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tk]');if(editing&&t)lastEl=t;});
+ document.addEventListener('input',e=>{if(!editing)return;const t=e.target.closest&&e.target.closest('[data-tk]');if(t)t.classList.toggle('chg',getText(t)!==T(t.dataset.tk,defOf(t)));});
+ document.addEventListener('keydown',e=>{if(editing&&e.key==='Enter'&&!e.shiftKey&&e.target.closest&&e.target.closest('[data-tk]')){e.preventDefault();e.target.blur();}});
+ $('#tCancel').addEventListener('click',stopEd);
+ let ED=null;
+ const spShow=()=>{const s=(lastEl&&ED&&ED[lastEl.dataset.tk])||{};$('#tLs').textContent=s.ls?(s.ls>0?'+':'')+Math.round(s.ls*100):'0';$('#tLh').textContent=s.lh?s.lh.toFixed(2):'기본';};
+ document.addEventListener('focusin',()=>{if(editing)spShow();});
+ $('#tSp').addEventListener('mousedown',e=>e.preventDefault());
+ $('#tSp').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b||!ED)return;if(!lastEl){tmsg.textContent='먼저 간격을 바꿀 글자를 누르세요.';return;}
+  const [f,d]=b.dataset.sp.split(':');const k=lastEl.dataset.tk;const s={...(ED[k]||{})};
+  if(f==='ls'){s.ls=Math.max(-.1,Math.min(.4,Math.round(((s.ls||0)+(+d)*.01)*100)/100));if(!s.ls)delete s.ls;}
+  else{const base=s.lh||(parseFloat(getComputedStyle(lastEl).lineHeight)/parseFloat(getComputedStyle(lastEl).fontSize))||1.5;s.lh=Math.max(.9,Math.min(2.6,Math.round((base+(+d)*.05)*100)/100));}
+  if(Object.keys(s).length)ED[k]=s;else delete ED[k];applySty(ED);lastEl.classList.add('chg');spShow();});
+ $('#tReset').addEventListener('click',()=>{if(!lastEl){tmsg.textContent='먼저 되돌릴 글자를 누르세요.';return;}putText(lastEl,defOf(lastEl));if(ED){delete ED[lastEl.dataset.tk];applySty(ED);spShow();}lastEl.classList.add('chg');tmsg.textContent='처음 글자로 되돌렸습니다. 저장을 눌러야 반영됩니다.';});
+ $('#tSave').addEventListener('click',async()=>{const next={...OV};let n=0;
+  document.querySelectorAll('[data-tk]').forEach(el=>{const k=el.dataset.tk,d=defOf(el),t=getText(el);if(t===T(k,d))return;n++;if(t===d||!t)delete next[k];else next[k]=t;});
+  const sChg=JSON.stringify(ED||{})!==JSON.stringify(STY);
+  if(!n&&!sChg){stopEd();return;}
+  $('#tSave').disabled=true;tmsg.textContent='저장하는 중…';
+  try{const ns=ED||STY;await db.doc('site/text').set({t:next,s:ns,ts:Date.now()});OV=next;STY=ns;stopEd();}
+  catch(err){tmsg.textContent='저장하지 못했습니다. 잠시 후 다시 눌러 주세요.';}
+  finally{$('#tSave').disabled=false;}});
+ $('#admBtn').addEventListener('click',()=>{msg.textContent='';adm.showModal?adm.showModal():adm.setAttribute('open','');});
+ $('#admX').addEventListener('click',()=>adm.close());
+ $('#aEq').innerHTML=EQ.map(([n,f])=>`<option value="${f}">${esc(n)}</option>`).join('');
+ const slotUI=()=>{const v=$('#aSlot').value;$('#aRef').hidden=v!=='ref';$('#aEqL').hidden=v!=='eq';};
+ $('#aSlot').addEventListener('change',slotUI);slotUI();
+ const shrink=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const m=1920,k=Math.min(1,m/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('변환 실패')),'image/jpeg',.85);};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('이미지를 읽을 수 없습니다'));};im.src=u;});
+ let busy=false;
+ $('#admF').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const f=$('#aFile').files[0];const slot=$('#aSlot').value;
+  if(!f){msg.textContent='사진 파일을 먼저 골라 주세요.';return;}
+  if(slot==='ref'&&!$('#aT').value.trim()){msg.textContent='사례 제목을 적어 주세요.';$('#aT').focus();return;}
+  busy=true;$('#aGo').disabled=true;msg.textContent='사진을 줄이는 중…';
+  try{const blob=await shrink(f);msg.textContent='올리는 중…';const up=await assets.upload(blob,{type:'image/jpeg'});
+   const row={slot,asset:up.id,ts:Date.now()};
+   if(slot==='ref')Object.assign(row,{t:$('#aT').value.trim(),w:$('#aW').value.trim(),items:$('#aI').value.trim()});
+   if(slot==='eq')row.eq=$('#aEq').value;
+   await col.add(row);
+   msg.textContent='올렸습니다. 바로 보입니다.';$('#admF').reset();slotUI();
+  }catch(err){msg.textContent='올리지 못했습니다'+(err&&err.code==='too_large'?' (사진이 너무 큽니다)':err&&err.code==='quota_or_state'?' (저장 공간이 가득 찼습니다)':'')+'. 잠시 후 다시 시도해 주세요.';}
+  finally{busy=false;$('#aGo').disabled=false;}});
+ const EQN=Object.fromEntries(EQ.map(([n,f])=>[f,n]));
+ renderAdmList=()=>{const sorted=[...PH].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  $('#aList').innerHTML=sorted.length?sorted.map(p=>`<div class="it2"><img src="${esc(p.slot==='hide'?(p.thumb||''):BLOB(p.asset))}" alt=""><div><b>${esc(p.slot==='ref'?p.t:(p.slot==='img'||p.slot==='hide')?(p.label||'사진'):(EQN[EQOLD[p.eq]||p.eq]||p.eq||''))}</b><small>${p.slot==='ref'?'행사 사례':p.slot==='img'?'바꾼 사진 · 삭제하면 원래대로':p.slot==='hide'?'뺀 사진 · 삭제하면 다시 보임':'장비 사진'}</small></div><button type="button" class="del" data-del="${esc(p._id)}">삭제</button></div>`).join(''):'<p style="margin:0">아직 올린 사진이 없습니다.</p>';};
+ renderAdmList();
+ $('#aList').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='정말 삭제';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='삭제';}},4000);return;}
+  const p=PH.find(x=>x._id===b.dataset.del);if(!p)return;b.disabled=true;
+  try{await col.doc(p._id).delete();if(p.asset){try{await assets.delete(p.asset);}catch(_){}}}catch(err){msg.textContent='삭제하지 못했습니다.';b.disabled=false;}});
+})();
+}
+</script>
+</body>
+</html>
