@@ -413,6 +413,7 @@ body.editing .cs .jobs:empty{display:block;min-height:1.4em}
 .free::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ef2c8;box-shadow:0 0 8px #3ef2c8}
 .fcity{display:block;margin-top:6px;color:#eef4fa!important;font-weight:600}
 .csw{position:relative;min-width:0}.csw>.cs{width:100%}
+.cadd{display:grid;place-items:center;align-content:center;gap:6px;aspect-ratio:4/3;width:100%;border:2px dashed #3ef2c8;border-radius:14px;background:rgba(62,242,200,.06);color:#3ef2c8;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.cadd i{font-style:normal;font-size:34px;line-height:1}.cadd small{font-weight:500;font-size:12px;color:#8a97a8}.cadd:hover{background:rgba(62,242,200,.12)}
 #gear figure{position:relative}
 .xdel{display:none;position:absolute;top:8px;right:8px;z-index:5;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ff4d5e;color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 body.swapping .xdel{display:block}
@@ -628,9 +629,9 @@ body.editing [data-tk].chg{outline-color:#ff6b5a}
  <label>사진 파일<input type="file" id="aFile" accept="image/*"></label>
  <label>넣을 곳<select id="aSlot"><option value="ref">행사 사례 (맨 앞에 추가)</option><option value="eq">보유 장비 사진 바꾸기</option></select></label>
  <div id="aRef" style="display:grid;gap:12px">
-  <label>사례 제목<input id="aT" placeholder="예: 경주 ○○고등학교 축제/조명 렌탈"></label>
-  <label>장소·종류<input id="aW" placeholder="예: 학교 축제 · 강당"></label>
-  <label>맡은 것<input id="aI" placeholder="예: 조명, 음향"></label>
+  <label>행사 이름 (어디서 · 무슨 행사)<input id="aT" placeholder="예: 경주-○○고등학교 축제"></label>
+  <label>맡은 일<input id="aI" placeholder="예: 조명, 음향"></label>
+  <input type="hidden" id="aW">
  </div>
  <label id="aEqL">어떤 장비<select id="aEq"></select></label>
  <button class="btn" id="aGo">올리기</button>
@@ -702,7 +703,7 @@ const splitT=r=>{const k='ref:'+key(r);const full=(T(k+':t',r.t)||'').trim();con
  if(jobs.length&&w.length>1&&JW.test(w[w.length-1])){jobs.unshift(w.pop());p=w.join(' ');}
  const j=jobs.length?jobs.join(' · '):(T(k+':i',r.i)||'').split(/[,·]/).map(s=>s.trim()).filter(Boolean).join(' · ');
  return {p,j};};
-const renderCases=()=>{const A=ALL();$('#caseGrid').innerHTML=A.slice(0,shown).map((r,i)=>`<div class="csw"><button type="button" class="xdel" data-hide="ref:${esc(key(r))}" aria-label="사례 빼기">✕</button><button class="cs" type="button" data-i="${i}"><div class="ph"><em class="rb">실제 현장</em><img src="${esc(PI('ref:'+key(r),r.img))}" data-pk="ref:${esc(key(r))}" data-orig="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy"></div>${(()=>{const d=splitT(r),k='ref:'+key(r);return `<b class="pl" ${tk(k+':p',d.p)}>${esc(T(k+':p',d.p))}</b><span class="jobs" ${tk(k+':j',d.j)}>${esc(T(k+':j',d.j))}</span>`;})()}</button></div>`).join('');$('#moreBtn').hidden=shown>=A.length;const cn=$('#caseN');if(cn)cn.textContent=A.length;};
+const renderCases=()=>{const A=ALL();$('#caseGrid').innerHTML=(window.__own&&!document.body.classList.contains('editing')?'<div class="csw"><button type="button" class="cadd" id="caseAdd"><i>＋</i>새 행사 추가<small>사진 1장 + 행사 이름</small></button></div>':'')+A.slice(0,shown).map((r,i)=>`<div class="csw"><button type="button" class="xdel" data-hide="ref:${esc(key(r))}" aria-label="사례 빼기">✕</button><button class="cs" type="button" data-i="${i}"><div class="ph"><em class="rb">실제 현장</em><img src="${esc(PI('ref:'+key(r),r.img))}" data-pk="ref:${esc(key(r))}" data-orig="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy"></div>${(()=>{const d=splitT(r),k='ref:'+key(r);return `<b class="pl" ${tk(k+':p',d.p)}>${esc(T(k+':p',d.p))}</b><span class="jobs" ${tk(k+':j',d.j)}>${esc(T(k+':j',d.j))}</span>`;})()}</button></div>`).join('');$('#moreBtn').hidden=shown>=A.length;const cn=$('#caseN');if(cn)cn.textContent=A.length;};
 $('#moreBtn').addEventListener('click',()=>{shown=Math.min(ALL().length,shown+8);renderCases();});
 const lb=$('#lb');
 let lbMode='case';const HERO=()=>[...document.querySelectorAll('.mos img')];
@@ -822,6 +823,8 @@ if(!window.claude)fetch('site.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.
   catch(err){tmsg.textContent='저장하지 못했습니다. 잠시 후 다시 눌러 주세요.';}
   finally{$('#tSave').disabled=false;}});
  $('#admBtn').addEventListener('click',()=>{msg.textContent='';adm.showModal?adm.showModal():adm.setAttribute('open','');});
+ window.__own=true;renderCases();
+ $('#caseGrid').addEventListener('click',e=>{if(!e.target.closest('#caseAdd'))return;e.stopPropagation();msg.textContent='';$('#aSlot').value='ref';slotUI();adm.showModal?adm.showModal():adm.setAttribute('open','');setTimeout(()=>$('#aFile').focus(),50);},true);
  $('#admX').addEventListener('click',()=>adm.close());
  $('#aEq').innerHTML=EQ.map(([n,f])=>`<option value="${f}">${esc(n)}</option>`).join('');
  const slotUI=()=>{const v=$('#aSlot').value;$('#aRef').hidden=v!=='ref';$('#aEqL').hidden=v!=='eq';};
@@ -830,14 +833,14 @@ if(!window.claude)fetch('site.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.
  let busy=false;
  $('#admF').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const f=$('#aFile').files[0];const slot=$('#aSlot').value;
   if(!f){msg.textContent='사진 파일을 먼저 골라 주세요.';return;}
-  if(slot==='ref'&&!$('#aT').value.trim()){msg.textContent='사례 제목을 적어 주세요.';$('#aT').focus();return;}
+  if(slot==='ref'&&!$('#aT').value.trim()){msg.textContent='행사 이름을 적어 주세요.';$('#aT').focus();return;}
   busy=true;$('#aGo').disabled=true;msg.textContent='사진을 줄이는 중…';
   try{const blob=await shrink(f);msg.textContent='올리는 중…';const up=await assets.upload(blob,{type:'image/jpeg'});
    const row={slot,asset:up.id,ts:Date.now()};
-   if(slot==='ref')Object.assign(row,{t:$('#aT').value.trim(),w:$('#aW').value.trim(),items:$('#aI').value.trim()});
+   if(slot==='ref'){const pl=$('#aT').value.trim().replace(/\//g,' '),jb=$('#aI').value.split(/[,·\/]/).map(x=>x.trim()).filter(Boolean);Object.assign(row,{t:[pl,...jb].join('/'),w:'',items:jb.join(', ')});}
    if(slot==='eq')row.eq=$('#aEq').value;
    await col.add(row);
-   msg.textContent='올렸습니다. 바로 보입니다.';$('#admF').reset();slotUI();
+   msg.textContent='올렸습니다. 행사 사례 맨 앞에 보입니다.';$('#admF').reset();slotUI();
   }catch(err){msg.textContent='올리지 못했습니다'+(err&&err.code==='too_large'?' (사진이 너무 큽니다)':err&&err.code==='quota_or_state'?' (저장 공간이 가득 찼습니다)':'')+'. 잠시 후 다시 시도해 주세요.';}
   finally{busy=false;$('#aGo').disabled=false;}});
  const EQN=Object.fromEntries(EQ.map(([n,f])=>[f,n]));
