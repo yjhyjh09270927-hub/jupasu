@@ -383,6 +383,7 @@ body.editing .mq{-webkit-mask-image:none;mask-image:none}
 @media(max-width:860px){.hcols{grid-template-columns:minmax(0,1fr)}.hban{padding:24px 22px}.hb-r{text-align:left}.chips li{font-size:13px;padding:6px 11px}}
 .cs b.pl{margin-top:10px}
 .cs .jobs{display:block;margin-top:5px;font-size:13px;font-weight:700;color:#3ef2c8;line-height:1.4}
+.cs .cmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;color:#9aa8b8;line-height:1.3}.cs .crg{font-style:normal;font-weight:800;font-size:11.5px;color:#0b1118;background:#3ef2c8;border-radius:999px;padding:2px 8px}.cs .crg:empty,.cs .cplc:empty{display:none}body.editing .cs .crg:empty,body.editing .cs .cplc:empty{display:inline-block;min-width:3.5em;min-height:1.2em}body.editing .cs .crg:empty::before{content:'지역';opacity:.5}body.editing .cs .cplc:empty::before{content:'장소';opacity:.5}
 .cs .jobs:empty{display:none}
 body.editing .cs .jobs:empty{display:block;min-height:1.4em}
 .cs .ph{position:relative}
@@ -435,7 +436,10 @@ body.editing [data-tk].chg{outline-color:#ff6b5a}
 #tEdBar .sp span{margin-left:8px}
 #adm{max-width:min(640px,94vw);width:100%;background:#0f151e;color:#eef4fa;border:1px solid #24324a;padding:0}
 #adm::backdrop{background:rgba(0,0,0,.7)}
-#adm .in{padding:24px;display:grid;gap:14px}
+#adm .in{padding:24px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#adm .in>*{grid-column:1/-1}
+#adm #aGo{min-height:48px;border-radius:12px}
+#adm .it2 b{display:block;font-size:14px;line-height:1.35;word-break:keep-all}
 #adm [hidden]{display:none!important}
 #adm label{display:grid;gap:6px;font-weight:700;font-size:14px}
 #adm input,#adm select{background:#07090d;color:#eef4fa;border:1px solid #2a3850;min-height:44px;padding:0 12px;font:inherit}
@@ -629,7 +633,8 @@ body.editing [data-tk].chg{outline-color:#ff6b5a}
  <label>사진 파일<input type="file" id="aFile" accept="image/*"></label>
  <label>넣을 곳<select id="aSlot"><option value="ref">행사 사례 (맨 앞에 추가)</option><option value="eq">보유 장비 사진 바꾸기</option></select></label>
  <div id="aRef" style="display:grid;gap:12px">
-  <label>행사 이름 (어디서 · 무슨 행사)<input id="aT" placeholder="예: 경주-○○고등학교 축제"></label>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px"><label>지역<input id="aRg" placeholder="예: 경주"></label><label>장소<input id="aPl" placeholder="예: ○○고등학교 강당"></label></div>
+  <label>행사명<input id="aT" placeholder="예: 제5회 학교 축제"></label>
   <label>맡은 일<input id="aI" placeholder="예: 조명, 음향"></label>
   <input type="hidden" id="aW">
  </div>
@@ -703,11 +708,16 @@ const splitT=r=>{const k='ref:'+key(r);const full=(T(k+':t',r.t)||'').trim();con
  if(jobs.length&&w.length>1&&JW.test(w[w.length-1])){jobs.unshift(w.pop());p=w.join(' ');}
  const j=jobs.length?jobs.join(' · '):(T(k+':i',r.i)||'').split(/[,·]/).map(s=>s.trim()).filter(Boolean).join(' · ');
  return {p,j};};
-const renderCases=()=>{const A=ALL();$('#caseGrid').innerHTML=(window.__own&&!document.body.classList.contains('editing')?'<div class="csw"><button type="button" class="cadd" id="caseAdd"><i>＋</i>새 행사 추가<small>사진 1장 + 행사 이름</small></button></div>':'')+A.slice(0,shown).map((r,i)=>`<div class="csw"><button type="button" class="xdel" data-hide="ref:${esc(key(r))}" aria-label="사례 빼기">✕</button><button class="cs" type="button" data-i="${i}"><div class="ph"><em class="rb">실제 현장</em><img src="${esc(PI('ref:'+key(r),r.img))}" data-pk="ref:${esc(key(r))}" data-orig="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy"></div>${(()=>{const d=splitT(r),k='ref:'+key(r);return `<b class="pl" ${tk(k+':p',d.p)}>${esc(T(k+':p',d.p))}</b><span class="jobs" ${tk(k+':j',d.j)}>${esc(T(k+':j',d.j))}</span>`;})()}</button></div>`).join('');$('#moreBtn').hidden=shown>=A.length;const cn=$('#caseN');if(cn)cn.textContent=A.length;};
+const RGN=/^(경주|포항|울산|영천|대구|부산|창원|안동|상주|경산|김해|구미|서울|양산|밀양|청도|영덕|칠곡|군위|김천|성주|고령|울진|영양|청송|의성|마산|진해|기장)$/;
+const PLW=/(학교|공원|마을|광장|파크|박물관|복지관|문화관1918|봉황대|월정교|첨성대|숭혜전|컴퍼니|센터|강당|체육관|운동장)$/;
+const parseP=s=>{s=(s||'').replace(/\s+/g,' ').trim();let rg='',rest=s;const m=s.match(/^([가-힣]{2,3})\s*-\s*(.+)$/);if(m){rg=m[1];rest=m[2];}else{const w=s.split(' ');if(w.length>1&&RGN.test(w[0])){rg=w.shift();rest=w.join(' ');}}
+ const w=rest.split(' ');let pl='',nm=rest;if(w.length>1&&PLW.test(w[0])){pl=w.shift();nm=w.join(' ');}if(!rg){const x=(pl||nm).match(/^(경주|포항|울산|영천|대구|부산|창원|안동|상주|경산|김해|구미)/);if(x)rg=x[1];}return {rg,pl,nm};};
+const parts=r=>{const d=splitT(r),k='ref:'+key(r);const b=(r.nm!=null&&r.nm!=='')?{rg:r.rg||'',pl:r.pl||'',nm:r.nm}:parseP(T(k+':p',d.p));if(!b.pl){const tt=parseP((T(k+':t',r.t)||'').split('/')[0]);if(tt.pl)b.pl=tt.pl;}return {k,rg:T(k+':rg',b.rg),pl:T(k+':pl',b.pl),nm:T(k+':nm',b.nm),j:T(k+':j',d.j),d:b,dj:d.j};};
+const renderCases=()=>{const A=ALL();$('#caseGrid').innerHTML=(window.__own&&!document.body.classList.contains('editing')?'<div class="csw"><button type="button" class="cadd" id="caseAdd"><i>＋</i>새 행사 추가<small>사진 · 지역 · 장소 · 행사명</small></button></div>':'')+A.slice(0,shown).map((r,i)=>`<div class="csw"><button type="button" class="xdel" data-hide="ref:${esc(key(r))}" aria-label="사례 빼기">✕</button><button class="cs" type="button" data-i="${i}"><div class="ph"><em class="rb">실제 현장</em><img src="${esc(PI('ref:'+key(r),r.img))}" data-pk="ref:${esc(key(r))}" data-orig="${esc(r.img)}" alt="${esc(r.t)}" loading="lazy"></div>${(()=>{const q=parts(r),k=q.k;return `<b class="pl" ${tk(k+':nm',q.d.nm)}>${esc(q.nm)}</b><span class="cmeta"><em class="crg" ${tk(k+':rg',q.d.rg)}>${esc(q.rg)}</em><span class="cplc" ${tk(k+':pl',q.d.pl)}>${esc(q.pl)}</span></span><span class="jobs" ${tk(k+':j',q.dj)}>${esc(q.j)}</span>`;})()}</button></div>`).join('');$('#moreBtn').hidden=shown>=A.length;const cn=$('#caseN');if(cn)cn.textContent=A.length;};
 $('#moreBtn').addEventListener('click',()=>{shown=Math.min(ALL().length,shown+8);renderCases();});
 const lb=$('#lb');
 let lbMode='case';const HERO=()=>[...document.querySelectorAll('.mos img')];
-const showLb=()=>{if(lbMode==='hero'){const H=HERO(),im=H[li];$('#lbImg').src=im.getAttribute('src');$('#lbImg').alt=im.alt;$('#lbT').textContent='';$('#lbW').textContent=(li+1)+' / '+H.length;return;}const A=ALL(),r=A[li];$('#lbImg').src=PI('ref:'+key(r),r.img);$('#lbImg').alt=r.t;const d=splitT(r),k='ref:'+key(r);$('#lbT').textContent=T(k+':p',d.p);$('#lbW').textContent=[T(k+':j',d.j)].filter(Boolean).join(' · ')+' · '+(li+1)+' / '+A.length;};
+const showLb=()=>{if(lbMode==='hero'){const H=HERO(),im=H[li];$('#lbImg').src=im.getAttribute('src');$('#lbImg').alt=im.alt;$('#lbT').textContent='';$('#lbW').textContent=(li+1)+' / '+H.length;return;}const A=ALL(),r=A[li];$('#lbImg').src=PI('ref:'+key(r),r.img);$('#lbImg').alt=r.t;const q=parts(r);$('#lbT').textContent=q.nm;$('#lbW').textContent=[[q.rg,q.pl].filter(Boolean).join(' '),q.j].filter(Boolean).join(' · ')+' · '+(li+1)+' / '+A.length;};
 document.querySelector('.mos').addEventListener('click',e=>{if(document.body.classList.contains('editing')||document.body.classList.contains('swapping'))return;const f=e.target.closest('figure');if(!f)return;lbMode='hero';li=HERO().indexOf(f.querySelector('img'));if(li<0)return;showLb();lb.showModal?lb.showModal():lb.setAttribute('open','');window.__lbHeroOpen&&window.__lbHeroOpen();});
 document.querySelectorAll('.mos figure').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','사진 크게 보기');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});});
 $('#caseGrid').addEventListener('click',e=>{if(document.body.classList.contains('editing'))return;const b=e.target.closest('[data-i]');if(!b)return;lbMode='case';li=+b.dataset.i;showLb();lb.showModal?lb.showModal():lb.setAttribute('open','');window.__lbHeroOpen&&window.__lbHeroOpen();});
@@ -727,7 +737,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('#lbP').click();if(e.
 
 const applyPhotos=()=>{shown=Math.min(shown,Math.max(8,ALL().length));const sorted=[...PH].sort((a,b)=>(b.ts||0)-(a.ts||0));
  HID=new Set(sorted.filter(p=>p.slot==='hide'&&p.pk).map(p=>p.pk));
- REAL=sorted.filter(p=>p.slot==='ref'&&p.asset).map(p=>({_id:p._id,t:p.t||'',w:p.w||'',i:p.items||'',img:BLOB(p.asset)}));
+ REAL=sorted.filter(p=>p.slot==='ref'&&p.asset).map(p=>({_id:p._id,t:p.t||'',w:p.w||'',i:p.items||'',rg:p.rg,pl:p.pl,nm:p.nm,img:BLOB(p.asset)}));
  PIMG={};sorted.filter(p=>p.slot==='img'&&p.asset&&p.pk).reverse().forEach(p=>{PIMG[p.pk]=BLOB(p.asset);});
  EQPH={};sorted.filter(p=>p.slot==='eq'&&p.asset).reverse().forEach(p=>{const f=EQOLD[p.eq]||p.eq;EQPH[f]=BLOB(p.asset);});
  renderEq();renderCases();applyImg();renderAdmList();applyText();};
@@ -833,11 +843,11 @@ if(!window.claude)fetch('site.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.
  let busy=false;
  $('#admF').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const f=$('#aFile').files[0];const slot=$('#aSlot').value;
   if(!f){msg.textContent='사진 파일을 먼저 골라 주세요.';return;}
-  if(slot==='ref'&&!$('#aT').value.trim()){msg.textContent='행사 이름을 적어 주세요.';$('#aT').focus();return;}
+  if(slot==='ref'&&!$('#aT').value.trim()){msg.textContent='행사명을 적어 주세요.';$('#aT').focus();return;}
   busy=true;$('#aGo').disabled=true;msg.textContent='사진을 줄이는 중…';
   try{const blob=await shrink(f);msg.textContent='올리는 중…';const up=await assets.upload(blob,{type:'image/jpeg'});
    const row={slot,asset:up.id,ts:Date.now()};
-   if(slot==='ref'){const pl=$('#aT').value.trim().replace(/\//g,' '),jb=$('#aI').value.split(/[,·\/]/).map(x=>x.trim()).filter(Boolean);Object.assign(row,{t:[pl,...jb].join('/'),w:'',items:jb.join(', ')});}
+   if(slot==='ref'){const cl=x=>$(x).value.trim().replace(/\//g,' ');const rg=cl('#aRg'),pl=cl('#aPl'),nm=cl('#aT'),jb=$('#aI').value.split(/[,·\/]/).map(x=>x.trim()).filter(Boolean);const head=(rg?rg+'-':'')+[pl,nm].filter(Boolean).join(' ');Object.assign(row,{rg,pl,nm,t:[head,...jb].join('/'),w:'',items:jb.join(', ')});}
    if(slot==='eq')row.eq=$('#aEq').value;
    await col.add(row);
    msg.textContent='올렸습니다. 행사 사례 맨 앞에 보입니다.';$('#admF').reset();slotUI();
