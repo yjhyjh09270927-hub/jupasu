@@ -584,7 +584,7 @@ body.editing [data-tk].chg{outline-color:#ff6b5a}
 </div></section>
 
 <section class="sec" id="contact"><div class="w">
-  <div class="hd2"><h2>행사 문의</h2><p>적어 주신 내용으로 문자나 메일을 바로 보낼 수 있습니다.</p></div>
+  <div class="hd2"><h2>행사 문의</h2><p>남겨 주시면 확인 즉시 대표가 직접 연락드립니다.</p></div>
   <div class="ct">
     <div class="info">
       <div><small>전화</small><a href="tel:01089943324">010-8994-3324</a></div>
@@ -601,7 +601,8 @@ body.editing [data-tk].chg{outline-color:#ff6b5a}
       <label>예상 인원<input id="fPpl" placeholder="예: 400명"></label>
       <div class="full"><span style="font-size:14px;font-weight:700">관심 구성</span><div class="chk" id="fKinds"></div></div>
       <label class="full">요청 사항<textarea id="fMemo" placeholder="공연 팀 수, 마이크 개수, 리허설 가능 시간 등"></textarea></label>
-      <div class="full send"><button class="btn red" type="button" id="sms">문자로 보내기</button><button class="btn" type="button" id="mail">메일로 보내기</button><button class="btn line" type="button" id="copy">내용 복사</button></div>
+      <input type="text" id="fHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="full send"><button class="btn red" type="button" id="send">문의 보내기</button><button class="btn line" type="button" id="copy">내용 복사</button></div>
       <p class="full msg" id="fMsg" role="status"></p>
     </form>
   </div>
@@ -760,8 +761,13 @@ $('#fArea').addEventListener('input',()=>{const a=$('#fArea').value.trim(),el=$(
  else if(zk==='z2'){el.textContent='100~150km 지역 · 출장비 200,000원';el.className='ahint';bd.textContent='출장비 20만 원';bd.classList.add('paid');ct.textContent='100~150km · 예상 견적에도 반영됩니다';}
  else{el.textContent='거리에 따라 출장비가 추가될 수 있습니다. 문의 주시면 바로 안내해 드립니다.';el.className='ahint';bd.textContent='출장비 별도';bd.classList.add('paid');ct.textContent='거리에 따라 출장비가 추가됩니다';}});
 const need=()=>{if(!$('#fTel').value.trim()){$('#fMsg').textContent='연락처를 적어 주세요.';$('#fTel').focus();return false;}return true;};
-$('#sms').addEventListener('click',()=>{if(!need())return;location.href='sms:01089943324?body='+encodeURIComponent(body());});
-$('#mail').addEventListener('click',()=>{if(!need())return;location.href='mailto:hjhj3324@naver.com?subject='+encodeURIComponent('행사 문의 - '+($('#fOrg').value.trim()||'주파수 홈페이지'))+'&body='+encodeURIComponent(body());});
+const ASK_URL='https://script.google.com/macros/s/AKfycbyyKacYuL710GN-BWMFQOnHQ54rwEl2lCOSNOz8B_877VybkI8SJuoAIrVOzVRRrLWH/exec';
+$('#send').addEventListener('click',async()=>{if(!need())return;const b=$('#send'),m=$('#fMsg');if(b.disabled)return;
+ const v=id=>$(id).value.trim();const f=new URLSearchParams({org:v('#fOrg'),name:v('#fName'),tel:v('#fTel'),date:v('#fDate'),area:v('#fArea'),place:$('#fPlace').value,ppl:v('#fPpl'),kinds:KINDS.filter((k,i)=>$('#fk'+i).checked).join(', '),memo:v('#fMemo'),hp:$('#fHp').value});
+ b.disabled=true;b.textContent='보내는 중…';m.textContent='';
+ let ok=false;try{const r=await fetch(ASK_URL,{method:'POST',body:f});const j=await r.json();ok=!!j.ok;}catch(e){try{await fetch(ASK_URL,{method:'POST',body:f,mode:'no-cors'});ok=true;}catch(_){}}
+ if(ok){b.textContent='접수 완료 ✓';m.textContent='문의가 접수되었습니다. 확인 즉시 적어 주신 연락처로 연락드리겠습니다.';setTimeout(()=>{b.disabled=false;b.textContent='문의 보내기';},30000);}
+ else{b.disabled=false;b.textContent='문의 보내기';m.textContent='보내지 못했습니다. 010-8994-3324로 전화나 문자 주세요.';}});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(body());$('#fMsg').textContent='복사했습니다. 문자나 카톡에 붙여 넣어 보내 주세요.';}catch(e){$('#fMsg').textContent='복사하지 못했습니다. 직접 선택해 복사해 주세요.';}});
 
 
